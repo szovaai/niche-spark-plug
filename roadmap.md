@@ -1,6 +1,13 @@
 # Roadmap — PDF Empire AI MVP 3.0
 Full audit: /mnt/documents/PDF_Empire_MVP3_Audit_and_Plan.md
 
+## Controlled complete-business-package validation — December 6 authorization
+- [x] Read the isolated three-section product authorization and check spending controls before inference
+- [x] Stop before billable generation: no project AI block limit exists; the workspace monthly AI block rule is disabled and is not a per-run reservation
+- [x] Deliver /mnt/documents/PDF_Empire_Phase1_Validation_Preflight_2026-12-06.md with evidence, unperformed tests and recommended safeguards
+- [ ] Execute the authorized package validation — blocked by inability to guarantee the seven-task-credit/six-metered-AI-credit run caps; no generation or deployment started
+- No automatic retries of ambiguous/failed billable requests; no subsequent development, renaming, payments or customer-data changes authorized by this milestone.
+
 ## Read-only strategic audit — December 6 directive
 - [x] Reconcile the new five-step/platform audit against current code, earlier inventory and completion reports
 - [x] Inventory pages/components/functions/tables; classify verified, partial, missing and integration-blocked capabilities
