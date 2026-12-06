@@ -1,11 +1,20 @@
 # Roadmap — PDF Empire AI MVP 3.0
 Full audit: /mnt/documents/PDF_Empire_MVP3_Audit_and_Plan.md
 
+## Read-only strategic audit — December 6 directive
+- [x] Reconcile the new five-step/platform audit against current code, earlier inventory and completion reports
+- [x] Inventory pages/components/functions/tables; classify verified, partial, missing and integration-blocked capabilities
+- [x] Summarize existing security-scan results; fresh deep/supply-chain scans still needed via Security tab
+- [x] Prepare complete-product test scope, runtime cost assumptions, reuse matrix and proposed 15-phase roadmap for review
+- [x] Deliver /mnt/documents/PDF_Empire_Strategic_Audit_2026-12-06.md; 45 regression tests passed and public desktop/mobile pages checked without data changes
+- [ ] Resume implementation only after strategic approval; do not rename PDF Empire, enable payments or run paid generation during this audit
+- The previously approved 12-phase sequence and new 15-phase audit sequence are alternatives pending review; neither provisional pricing scenario is implemented.
+
 ## Master roadmap reconciliation — immediate directive (Nov 28)
-- [ ] Compare the current code with Phase 2 inventory and Phases 8–12 report; classify all master requirements and identify real gaps
-- [ ] Audit Sales Intelligence connectivity; complete only genuinely missing connections, preserving existing engines
-- [ ] Prepare one controlled product/PDF test and report estimated runtime costs; execution requires separate approval
-- [ ] Publish a reconciled remaining roadmap using the revised 12-phase sequence
+- [x] Compare the current code with Phase 2 inventory and Phases 8–12 report; classify all master requirements and identify real gaps
+- [ ] Verify/deploy thirteen specialized Sales Intelligence source extensions; paused by the later read-only audit directive (primary nine integrations already tested in part)
+- [x] Prepare one controlled product/PDF test and report estimated runtime costs; execution requires separate approval
+- [x] Report the revised 12-phase sequence alongside the new proposed 15-phase audit roadmap for review
 - Do not start other phases during this reconciliation. The newer master directive supersedes the older payment and phase sequence.
 
 ## Phase 1 — Foundation (complete with read-only team review)
