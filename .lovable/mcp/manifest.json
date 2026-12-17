@@ -12,7 +12,7 @@
   "mcp": {
     "server": {
       "name": "pdf-empire-mcp",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "title": "PDF Empire AI"
     },
     "tools": [
@@ -172,6 +172,32 @@
         "name": "get_next_task",
         "title": "Get next task",
         "description": "Return the next playbook step that can be worked on, with its full definition, and the next unfinished task. Read-only: agents cannot complete tasks yet, so report the task to the owner.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Business id from list_business_projects."
+            }
+          },
+          "required": [
+            "project_id"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_playbook_run",
+        "title": "Get playbook run",
+        "description": "Read the business's current playbook run: its mode, whether it is active, paused or cancelled, its credit ceiling and spend, and the one thing it is waiting on. Stop and tell the owner when the run is paused, needs an approval or has reached its ceiling. Agents cannot start, change or approve a run.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
