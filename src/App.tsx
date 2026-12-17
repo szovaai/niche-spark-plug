@@ -18,6 +18,7 @@ import Pricing from "./pages/Pricing";
 import PublicSalesPage from "./pages/PublicSalesPage";
 import NotFound from "./pages/NotFound";
 import OAuthConsent from "./pages/OAuthConsent";
+import AgentConnect from "./pages/agents/AgentConnect";
 
 // Nova (MVP 2.0 primary journey)
 import OnboardingChat from "./pages/nova/OnboardingChat";
@@ -142,6 +143,7 @@ const App = () => (
             <Route path="/discover-intel" element={<OpportunityIntelligence />} />
             <Route path="/studio" element={<ProductStudio />} />
             <Route path="/profit-studio" element={<FunnelProfitStudio />} />
+            <Route path="/agents" element={<AgentConnect />} />
             <Route path="/integrations-status" element={<IntegrationReadiness />} />
             <Route path="/delivery" element={<ProductDelivery />} />
             <Route path="/library" element={<CustomerLibrary />} />

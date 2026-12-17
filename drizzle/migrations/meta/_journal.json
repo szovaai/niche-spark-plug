@@ -64,6 +64,27 @@
       "when": 1795836030974,
       "tag": "0008_restrict_delivery_table_privileges",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797481228921,
+      "tag": "0009_agent_business_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797481383292,
+      "tag": "0010_agent_business_access_policy_perf",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797481548608,
+      "tag": "0011_agent_business_access_revoke_anon",
+      "breakpoints": true
     }
   ]
 }

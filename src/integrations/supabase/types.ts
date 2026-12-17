@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      agent_business_access: {
+        Row: {
+          access_level: string
+          created_at: string
+          credit_limit: number
+          expires_at: string | null
+          project_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_level?: string
+          created_at?: string
+          credit_limit?: number
+          expires_at?: string | null
+          project_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          access_level?: string
+          created_at?: string
+          credit_limit?: number
+          expires_at?: string | null
+          project_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_business_access_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: true
+            referencedRelation: "business_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_cache: {
         Row: {
           cache_key: string

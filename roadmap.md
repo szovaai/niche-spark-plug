@@ -1,6 +1,15 @@
 # Roadmap — PDF Empire AI MVP 3.0
 Full audit: /mnt/documents/PDF_Empire_MVP3_Audit_and_Plan.md
 
+## Empire AI 4.0 — Phase 1: Bring Your Own AI Agent (directive Dec 17; Phase 1 only)
+- [x] Read-only agent tools on the existing MCP server: connection test, authorized businesses, blueprint, sales profile, manuscript, playbook, next task
+- [x] AI Agents page (/agents): connection address and steps, per-business read access with expiry and revoke, tool list, agent activity
+- [x] Owner-only access rules verified: two-account isolation, agent tokens cannot change access, 57 tests pass — /mnt/documents/Empire_AI_4_Phase1_Completion_Report.md
+- [ ] Publish so the hosted agent address serves the new tools — needs the user to publish
+- [ ] Verify a real agent (Grok Bot first) end to end — needs the user to connect one after publishing; no agent is marked verified until then
+- [ ] Draft-generation tools (outline, section, sales letter, emails, submit for approval) — held until the published read-only tools pass a real-agent isolation test and the user approves credit use
+- Phases 2–7 of Empire AI 4.0 are not authorized yet. No paid generation, publishing or external account changes.
+
 ## Controlled complete-business-package validation — December 6 authorization
 - [x] Read the isolated three-section product authorization and check spending controls before inference
 - [x] Stop before billable generation: no project AI block limit exists; the workspace monthly AI block rule is disabled and is not a per-run reservation
