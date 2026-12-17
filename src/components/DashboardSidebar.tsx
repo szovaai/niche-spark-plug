@@ -25,7 +25,7 @@ import {
   Gauge,
   Package,
   Download,
-  Bot,
+  Bot, ListChecks,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/hooks/useAuth";
@@ -97,6 +97,7 @@ const growItems = [
 ];
 const manageItems = [
   { title: "My Downloads", url: "/library", icon: Download, tip: "Your customer library" },
+  { title: "Playbook", url: "/playbook", icon: ListChecks, tip: "The step-by-step plan agents follow" },
   { title: "AI Agents", url: "/agents", icon: Bot, tip: "Connect your own AI agent" },
   { title: "Integrations", url: "/integrations-status", icon: Layout, tip: "Connected apps" },
   { title: "Settings", url: "/settings", icon: Settings, tip: "Account, credits + AI settings" },

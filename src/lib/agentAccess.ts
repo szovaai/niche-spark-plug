@@ -38,6 +38,7 @@ export const AGENT_TOOLS: AgentToolInfo[] = [
   { name: "get_business_blueprint", title: "Read the Business Blueprint", kind: "read", status: "available", scope: "business" },
   { name: "get_sales_intelligence_profile", title: "Read the Sales Intelligence Profile", kind: "read", status: "available", scope: "business" },
   { name: "get_product_manuscript", title: "Read the product manuscript", kind: "read", status: "available", scope: "business" },
+  { name: "list_playbooks", title: "List playbooks", kind: "read", status: "available", scope: "account" },
   { name: "get_active_playbook", title: "Read the active playbook", kind: "read", status: "available", scope: "business" },
   { name: "get_next_task", title: "Get the next task", kind: "read", status: "available", scope: "business" },
   { name: "list_toolkits", title: "List toolkits (legacy)", kind: "read", status: "available", scope: "account" },

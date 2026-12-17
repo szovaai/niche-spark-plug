@@ -12,7 +12,7 @@
   "mcp": {
     "server": {
       "name": "pdf-empire-mcp",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "title": "PDF Empire AI"
     },
     "tools": [
@@ -127,9 +127,25 @@
         "outputSchema": null
       },
       {
+        "name": "list_playbooks",
+        "title": "List playbooks",
+        "description": "List the business-building playbooks this platform offers, with their version and step titles. Contains no business data.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
         "name": "get_active_playbook",
         "title": "Get active playbook",
-        "description": "Read the business's active playbook: the ordered missions and tasks with their current status and progress.",
+        "description": "Read the business's active playbook: every ordered step with its required inputs, tools, expected outputs, completion criteria, dependencies, approval rule, budget limit, error recovery and current status. Fetch it before acting instead of relying on a remembered copy.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -155,7 +171,7 @@
       {
         "name": "get_next_task",
         "title": "Get next task",
-        "description": "Return the next unfinished task in the business's playbook. Read-only: agents cannot complete tasks yet, so report the task to the owner.",
+        "description": "Return the next playbook step that can be worked on, with its full definition, and the next unfinished task. Read-only: agents cannot complete tasks yet, so report the task to the owner.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,

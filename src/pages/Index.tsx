@@ -63,6 +63,17 @@ const AGENTS = [
   "Other compatible MCP and API-enabled agents",
 ];
 
+const PLANNED_AGENTS = ["ChatGPT", "Claude", "Grok Bot", "Muse", "OpenClaw", "Hermes"];
+// Brand-coloured initials rather than third-party logo files.
+const PLANNED_SOFTWARE = [
+  { name: "Shopify", mark: "S", color: "#5E8E3E" },
+  { name: "Systeme.io", mark: "S", color: "#0A8FDC" },
+  { name: "ClickFunnels", mark: "CF", color: "#E0433B" },
+  { name: "Lovable", mark: "L", color: "#F2557A" },
+  { name: "GemPages", mark: "G", color: "#F5A623" },
+  { name: "Stripe", mark: "S", color: "#635BFF" },
+];
+
 const STEPS = [
   {
     icon: Search,
@@ -301,6 +312,35 @@ const Index = () => {
               <ArrowRight className="w-5 h-5" />
             </Button>
             <p className="text-sm text-muted-foreground">No coding experience required.</p>
+          </motion.div>
+
+          <motion.div {...fadeIn} transition={{ delay: 0.35 }} className="glass-card rounded-2xl mt-10 p-5 md:p-7 max-w-2xl mx-auto" data-testid="planned-ecosystem">
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">Planned AI agent ecosystem</p>
+            <ul className="grid grid-cols-3 gap-2 md:gap-3 mb-6">
+              {PLANNED_AGENTS.map((agent) => (
+                <li key={agent} className="rounded-lg border border-border/60 bg-background/40 px-2 py-2.5 text-sm md:text-base font-medium text-foreground">
+                  {agent}
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">Planned software integrations</p>
+            <ul className="grid grid-cols-3 gap-x-2 gap-y-4">
+              {PLANNED_SOFTWARE.map((app) => (
+                <li key={app.name} className="flex flex-col items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl text-sm font-bold text-white"
+                    style={{ backgroundColor: app.color }}
+                  >
+                    {app.mark}
+                  </span>
+                  <span className="text-sm text-foreground">{app.name}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-muted-foreground mt-5">
+              These are roadmap integrations. Availability is shown inside your dashboard as each one is tested.
+            </p>
           </motion.div>
         </div>
       </section>

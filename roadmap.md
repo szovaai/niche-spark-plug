@@ -8,7 +8,17 @@ Full audit: /mnt/documents/PDF_Empire_MVP3_Audit_and_Plan.md
 - [ ] Publish so the hosted agent address serves the new tools — needs the user to publish
 - [ ] Verify a real agent (Grok Bot first) end to end — needs the user to connect one after publishing; no agent is marked verified until then
 - [ ] Draft-generation tools (outline, section, sales letter, emails, submit for approval) — held until the published read-only tools pass a real-agent isolation test and the user approves credit use
-- Phases 2–7 of Empire AI 4.0 are not authorized yet. No paid generation, publishing or external account changes.
+- Phases 3–7 of Empire AI 4.0 are not authorized yet.
+
+## Empire AI 4.0 Phase 2 — Programmable playbooks (approved Dec 17)
+- [x] Digital Product Business Builder playbook v1.0.0: 18 steps with inputs, tools, outputs, completion criteria, dependencies, approval, budget and error recovery (src/lib/playbooks.ts)
+- [x] Step status derived from existing mission records and blueprint; validation rules; 14 tests (71 total pass)
+- [x] Agent tools: list_playbooks, get_active_playbook and get_next_task return the playbook; Playbook page at /playbook
+- [x] Sales page: planned agent ecosystem and planned software integrations block under the first button
+- [ ] Agent tools reach real agents only after the user publishes; not yet called by a real agent
+- [ ] Playbook page checked only with an account that has no business; live progress is covered by unit tests only
+- Steps 16 (tracking) and 18 (ViralDNA handoff) are confirmed by hand; no per-business version pinning yet.
+- No paid generation, publishing or external account changes.
 
 ## Controlled complete-business-package validation — December 6 authorization
 - [x] Read the isolated three-section product authorization and check spending controls before inference
