@@ -1885,6 +1885,87 @@ export type Database = {
         }
         Relationships: []
       }
+      playbook_run_approvals: {
+        Row: {
+          created_at: string
+          run_id: string
+          step_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          run_id: string
+          step_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          run_id?: string
+          step_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "playbook_run_approvals_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "playbook_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      playbook_runs: {
+        Row: {
+          created_at: string
+          credit_ceiling: number
+          ended_at: string | null
+          id: string
+          mode: string
+          playbook_id: string
+          playbook_version: string
+          project_id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          credit_ceiling?: number
+          ended_at?: string | null
+          id?: string
+          mode?: string
+          playbook_id: string
+          playbook_version: string
+          project_id: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          credit_ceiling?: number
+          ended_at?: string | null
+          id?: string
+          mode?: string
+          playbook_id?: string
+          playbook_version?: string
+          project_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "playbook_runs_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "business_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       plr_quickstart_kits: {
         Row: {
           created_at: string

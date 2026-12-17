@@ -14,6 +14,7 @@ import {
   DIGITAL_PRODUCT_PLAYBOOK as PB, nextStep, playbookProgress, resolvePlaybook,
   type ApprovalLevel, type PlaybookSignal, type StepState,
 } from "@/lib/playbooks";
+import RunPanel from "./RunPanel";
 
 const APPROVAL: Record<ApprovalLevel, string> = {
   none: "No approval needed",
@@ -128,6 +129,8 @@ export default function PlaybookPage() {
             )}
           </CardContent>
         </Card>
+
+        {projectId && state && <RunPanel key={projectId} projectId={projectId} state={state} />}
 
         <Accordion type="multiple" className="space-y-2">
           {PB.steps.map((s) => {

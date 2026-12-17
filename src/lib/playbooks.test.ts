@@ -25,7 +25,7 @@ describe("the Digital Product Business Builder playbook", () => {
   });
   it("requires the owner for publishing, payments, emails, tracking and data handoff", () => {
     for (const id of ["storefront-content", "checkout-delivery", "value-emails", "install-tracking", "verify-readiness", "viraldna-handoff"]) {
-      expect(PB.steps.find((s) => s.id === id)!.approval.level).toBe("owner_required");
+      expect(PB.steps.find((s) => s.id === id)!.approval).toMatchObject({ level: "owner_required", high_consequence: true });
     }
   });
 });
@@ -44,6 +44,11 @@ describe("playbook validation", () => {
     pb.steps[3].tracks = ["m99:nope"];
     const errors = validatePlaybook(pb).join();
     for (const text of ["major.minor.patch", "duplicate step id", "unknown agent tool", "unknown mission task"]) expect(errors).toContain(text);
+  });
+  it("rejects a high-consequence step that does not require the owner", () => {
+    const pb = clone();
+    pb.steps.find((s) => s.id === "checkout-delivery")!.approval.level = "owner_review";
+    expect(validatePlaybook(pb).join()).toContain("must require the owner");
   });
   it("rejects a step with no completion criteria", () => {
     const pb = clone();

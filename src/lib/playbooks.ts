@@ -17,7 +17,8 @@ export interface PlaybookStep {
   expected_outputs: string[];
   completion_criteria: string[];
   depends_on: string[];
-  approval: { level: ApprovalLevel; reason: string };
+  /** high_consequence steps (publishing, payments, messages to real people, tracking, data sharing) need the owner in every run mode. */
+  approval: { level: ApprovalLevel; reason: string; high_consequence: boolean };
   budget: { spends_credits: boolean; agent_credit_limit: number; note: string };
   error_recovery: string[];
   /** "mission:task" keys whose completion marks the step done. */
@@ -47,12 +48,14 @@ type StepInput = Omit<PlaybookStep, "order" | "budget" | "tools" | "signals" | "
 };
 const NONE: [ApprovalLevel, string] = ["none", "Research and drafts can be redone at any time."];
 
+const HIGH_CONSEQUENCE = new Set(["storefront-content", "value-emails", "checkout-delivery", "install-tracking", "verify-readiness", "viraldna-handoff"]);
+
 const define = (steps: StepInput[]): PlaybookStep[] =>
   steps.map(({ agent, app, spend, signals, approval, ...s }, i) => ({
     ...s,
     order: i + 1,
     tools: { agent: agent ?? READ, app: (app ?? []).map(([label, path]) => ({ label, path })) },
-    approval: { level: (approval ?? NONE)[0], reason: (approval ?? NONE)[1] },
+    approval: { level: (approval ?? NONE)[0], reason: (approval ?? NONE)[1], high_consequence: HIGH_CONSEQUENCE.has(s.id) },
     budget: spend ? SPEND : NO_SPEND,
     signals: signals ?? [],
   }));
@@ -60,7 +63,7 @@ const define = (steps: StepInput[]): PlaybookStep[] =>
 export const DIGITAL_PRODUCT_PLAYBOOK: Playbook = {
   id: "digital-product-business-builder",
   title: "Digital Product Business Builder",
-  version: "1.0.0",
+  version: "1.1.0",
   summary: "Eighteen ordered steps that take one business from market research to a launch-ready digital product.",
   steps: define([
     {
@@ -274,6 +277,7 @@ export function validatePlaybook(pb: Playbook): string[] {
     if (!s.title.trim() || !s.goal.trim() || !s.approval.reason.trim() || !s.budget.note.trim()) errors.push(`${s.id}: missing text`);
     for (const t of s.tools.agent) if (!toolNames.has(t)) errors.push(`${s.id}: unknown agent tool "${t}"`);
     for (const t of s.tracks) if (!taskKeys.has(t)) errors.push(`${s.id}: unknown mission task "${t}"`);
+    if (s.approval.high_consequence && s.approval.level !== "owner_required") errors.push(`${s.id}: a high-consequence step must require the owner`);
     if (s.budget.agent_credit_limit < 0) errors.push(`${s.id}: negative credit limit`);
     seen.add(s.id);
   });

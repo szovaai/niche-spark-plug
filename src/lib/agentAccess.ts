@@ -41,6 +41,7 @@ export const AGENT_TOOLS: AgentToolInfo[] = [
   { name: "list_playbooks", title: "List playbooks", kind: "read", status: "available", scope: "account" },
   { name: "get_active_playbook", title: "Read the active playbook", kind: "read", status: "available", scope: "business" },
   { name: "get_next_task", title: "Get the next task", kind: "read", status: "available", scope: "business" },
+  { name: "get_playbook_run", title: "Read the playbook run", kind: "read", status: "available", scope: "business" },
   { name: "list_toolkits", title: "List toolkits (legacy)", kind: "read", status: "available", scope: "account" },
   { name: "get_toolkit", title: "Read a toolkit (legacy)", kind: "read", status: "available", scope: "account" },
   { name: "list_launch_projects", title: "List launch projects (legacy)", kind: "read", status: "available", scope: "account" },
