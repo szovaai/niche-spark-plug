@@ -92,6 +92,13 @@
       "when": 1797483451567,
       "tag": "0012_playbook_runs",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798428962983,
+      "tag": "0013_scope_ugc_tag_assignment_reads",
+      "breakpoints": true
     }
   ]
 }
