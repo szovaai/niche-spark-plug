@@ -132,7 +132,7 @@ export function ContentMachineEngine({ projectId }: { projectId: string }) {
     return (
       <Card>
         <CardContent className="py-6 text-center text-sm text-muted-foreground">
-          Finish Mission 3 first — Nova needs your product before drafting content.
+          Finish Mission 3 first — Atlas needs your product before drafting content.
         </CardContent>
       </Card>
     );
@@ -146,7 +146,7 @@ export function ContentMachineEngine({ projectId }: { projectId: string }) {
             <Megaphone className="mx-auto h-6 w-6 text-primary" />
             <div className="mt-2 text-sm font-medium">Pick your primary channel</div>
             <p className="text-xs text-muted-foreground">
-              Nova will build a 30-day plan around it and repurpose to 1–3 supporting channels.
+              Atlas will build a 30-day plan around it and repurpose to 1–3 supporting channels.
             </p>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">

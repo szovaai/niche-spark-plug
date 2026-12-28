@@ -54,7 +54,7 @@ export default function MissionsHub() {
           <div className="text-xs uppercase tracking-wide text-primary">Mission ladder</div>
           <h1 className="mt-1 text-2xl font-semibold">{projectName}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            12 missions across 6 phases. Nova does the heavy lifting — you approve each step.
+            12 missions across 6 phases. Atlas does the heavy lifting — you approve each step.
           </p>
           <div className="mt-4 flex items-center gap-3">
             <Progress value={overallPct} className="h-2 flex-1" />

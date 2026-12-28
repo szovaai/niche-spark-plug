@@ -235,7 +235,7 @@ export default function MissionWorkspace() {
                 <CardContent className="flex items-center justify-between gap-3 py-4">
                   <div className="text-sm">
                     <div className="font-medium">Mission complete.</div>
-                    <div className="text-muted-foreground">Nova unlocked {MISSION_BY_ID[next].label}.</div>
+                    <div className="text-muted-foreground">Atlas unlocked {MISSION_BY_ID[next].label}.</div>
                   </div>
                   <Button onClick={() => navigate(`/project/${projectId}/m/${next}`)}>
                     Continue <ArrowRight className="ml-1 h-4 w-4" />
@@ -248,7 +248,7 @@ export default function MissionWorkspace() {
           <Card className="h-[calc(100vh-260px)] overflow-hidden">
             <CardHeader className="border-b border-border/20 py-3">
               <CardTitle className="flex items-center gap-2 text-sm font-medium">
-                <Sparkles className="h-4 w-4 text-primary" /> Talk to Nova
+                <Sparkles className="h-4 w-4 text-primary" /> Talk to Atlas
               </CardTitle>
             </CardHeader>
             <CardContent className="h-[calc(100%-49px)] p-0">

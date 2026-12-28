@@ -76,7 +76,7 @@ export default function CoachHome() {
 
   if (authLoading || profileLoading || loading || !conversationId) {
     return (
-      <DashboardLayout title="Nova">
+      <DashboardLayout title="Atlas">
         <div className="flex h-[60vh] items-center justify-center">
           <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
         </div>
@@ -85,7 +85,7 @@ export default function CoachHome() {
   }
 
   return (
-    <DashboardLayout title="Nova">
+    <DashboardLayout title="Atlas">
       <div className="mx-auto max-w-3xl space-y-4 p-6">
         <div className="flex items-center justify-between">
           <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")}>
@@ -96,7 +96,7 @@ export default function CoachHome() {
         <Card className="h-[calc(100vh-180px)] overflow-hidden">
           <CardHeader className="border-b border-border/20 py-3">
             <CardTitle className="flex items-center gap-2 text-sm font-medium">
-              <Sparkles className="h-4 w-4 text-primary" /> Nova · general coaching
+              <Sparkles className="h-4 w-4 text-primary" /> Atlas · general coaching
             </CardTitle>
           </CardHeader>
           <CardContent className="h-[calc(100%-49px)] p-0">

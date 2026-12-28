@@ -189,9 +189,9 @@ export function ImproveEngine({ projectId }: { projectId: string }) {
       <Card>
         <CardContent className="flex items-center justify-between gap-3 py-4">
           <div className="text-sm">
-            <div className="font-medium">Ready for a retro with Nova?</div>
+            <div className="font-medium">Ready for a retro with Atlas?</div>
             <p className="text-xs text-muted-foreground">
-              Costs 2 credits. Nova reads every metrics row you've logged and returns wins, misses, and next plays.
+              Costs 2 credits. Atlas reads every metrics row you've logged and returns wins, misses, and next plays.
             </p>
           </div>
           <Button onClick={runRetro} disabled={running || !hasMetrics}>

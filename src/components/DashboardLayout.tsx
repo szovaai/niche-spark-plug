@@ -63,7 +63,7 @@ export function DashboardLayout({ children, title }: DashboardLayoutProps) {
           </main>
           <QuickActionsDialog />
         </SidebarInset>
-        <AskNovaFloat />
+        {location.pathname !== "/hq" && <AskNovaFloat />}
       </div>
     </SidebarProvider>
   );

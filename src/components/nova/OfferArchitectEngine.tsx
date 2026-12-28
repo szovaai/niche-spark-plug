@@ -107,7 +107,7 @@ export function OfferArchitectEngine({ projectId }: { projectId: string }) {
     return (
       <Card>
         <CardContent className="py-6 text-center text-sm text-muted-foreground">
-          Finish Mission 3 first — Nova needs a product concept before architecting the offer.
+          Finish Mission 3 first — Atlas needs a product concept before architecting the offer.
         </CardContent>
       </Card>
     );
@@ -120,7 +120,7 @@ export function OfferArchitectEngine({ projectId }: { projectId: string }) {
           <TrendingUp className="mx-auto h-6 w-6 text-primary" />
           <div>
             <div className="text-sm font-medium">No offer drafted yet</div>
-            <p className="text-xs text-muted-foreground">Costs 2 credits. Nova returns 3 price tiers, bonuses, bumps, and guarantee.</p>
+            <p className="text-xs text-muted-foreground">Costs 2 credits. Atlas returns 3 price tiers, bonuses, bumps, and guarantee.</p>
           </div>
           <Button onClick={run} disabled={running}>
             {running ? <><Loader2 className="mr-1 h-4 w-4 animate-spin" /> Architecting…</> : <><Sparkles className="mr-1 h-4 w-4" /> Draft the offer</>}

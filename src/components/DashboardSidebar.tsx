@@ -49,11 +49,11 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-// Nova primary journey
+// Atlas primary journey
 const novaItems = [
   { title: "Business HQ", url: "/hq", icon: Gauge, tip: "Your Empire command center" },
-  { title: "AI Business Mentor", url: "/coach", icon: MessageCircle, tip: "Talk to Nova" },
-  { title: "Missions", url: "/dashboard", icon: LayoutDashboard, tip: "Nova's mission dashboard" },
+  { title: "AI Business Mentor", url: "/coach", icon: MessageCircle, tip: "Talk to Atlas" },
+  { title: "Missions", url: "/dashboard", icon: LayoutDashboard, tip: "Atlas's mission dashboard" },
   { title: "My Projects", url: "/tools/saved-projects", icon: FolderKanban, tip: "Every project you're building" },
 ];
 
@@ -154,7 +154,7 @@ export function DashboardSidebar() {
         <div className="flex items-center justify-between">
           {!isCollapsed && (
             <NavLink to="/" className="flex items-center gap-2.5">
-              <img src={logo} alt="Nova · PDF Empire AI" className="h-14 w-14 object-contain drop-shadow-[0_0_10px_hsl(var(--primary)/0.5)]" />
+              <img src={logo} alt="Atlas · PDF Empire AI" className="h-14 w-14 object-contain drop-shadow-[0_0_10px_hsl(var(--primary)/0.5)]" />
             </NavLink>
           )}
           <SidebarTrigger className="ml-auto">
@@ -172,7 +172,7 @@ export function DashboardSidebar() {
             className={`w-full gap-2 text-xs ${isCollapsed ? "justify-center" : ""}`}
           >
             <Sparkles className="h-3.5 w-3.5 shrink-0" />
-            {!isCollapsed && <span>Ask Nova</span>}
+            {!isCollapsed && <span>Ask Atlas</span>}
           </Button>
         </div>
 

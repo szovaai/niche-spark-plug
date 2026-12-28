@@ -24,7 +24,7 @@ export const ONBOARDING_QUESTIONS: OnboardingQuestion[] = [
     field: "preferred_name",
     label: "Your name",
     ask: () =>
-      "Welcome. I'm Nova, your AI launch manager. My team and I will research, create, and help launch your digital product — you make the decisions, we do most of the work.\n\nWhat should I call you?",
+      "Welcome. I'm Atlas, your AI launch manager. My team and I will research, create, and help launch your digital product — you make the decisions, we do most of the work.\n\nWhat should I call you?",
   },
   {
     id: "interests",

@@ -1,4 +1,12 @@
 # Roadmap — PDF Empire AI MVP 3.0
+
+## Empire AI 2.0 — all four starting areas (approved December 28)
+- [ ] Audit the uploaded brief against the app and publish a phased gap report.
+- [ ] Strengthen execution safeguards and check run controls; do not enable paid execution without enforceable reservations.
+- [ ] Rename the visible Nova assistant to Atlas and add conversation-first Business HQ controls using existing business memory.
+- [ ] Update the sales letter to match the new vision with honest availability labels.
+- [ ] Verify tests and desktop/mobile screens; report remaining external dependencies.
+- The uploaded brief stops midway through section 12; the unseen remainder waits on the user. No paid inference or payment activation is authorized by “All”.
 Full audit: /mnt/documents/PDF_Empire_MVP3_Audit_and_Plan.md
 
 ## Empire AI 4.0 — Phase 1: Bring Your Own AI Agent (directive Dec 17; Phase 1 only)
@@ -8,7 +16,7 @@ Full audit: /mnt/documents/PDF_Empire_MVP3_Audit_and_Plan.md
 - [ ] Publish so the hosted agent address serves the new tools — needs the user to publish
 - [ ] Verify a real agent (Grok Bot first) end to end — needs the user to connect one after publishing; no agent is marked verified until then
 - [ ] Draft-generation tools (outline, section, sales letter, emails, submit for approval) — held until the published read-only tools pass a real-agent isolation test and the user approves credit use
-- Phases 3–7 of Empire AI 4.0 are not authorized yet.
+- Phase 3 continuation is authorized by the Empire AI 2.0 request; external write tools remain gated by verification and a separately approved generation budget.
 
 ## Empire AI 4.0 Phase 2 — Programmable playbooks (approved Dec 17)
 - [x] Digital Product Business Builder playbook v1.0.0: 18 steps with inputs, tools, outputs, completion criteria, dependencies, approval, budget and error recovery (src/lib/playbooks.ts)

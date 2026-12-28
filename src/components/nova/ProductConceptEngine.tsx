@@ -56,7 +56,7 @@ export function ProductConceptEngine({ projectId }: { projectId: string }) {
       });
       if (error) throw error;
       setItems((data as { concepts?: Concept[] })?.concepts ?? []);
-      toast.success("Nova drafted 3 concepts.");
+      toast.success("Atlas drafted 3 concepts.");
     } catch (e) {
       console.error(e);
       toast.error("Couldn't generate concepts. Try again.");
@@ -75,7 +75,7 @@ export function ProductConceptEngine({ projectId }: { projectId: string }) {
     if (uid) {
       await supabase.from("mission_tasks").upsert(
         [
-          { project_id: projectId, user_id: uid, mission_id: "m3", task_key: "compare_concepts", label: "Compare and discuss with Nova", status: "done", approved_at: new Date().toISOString() },
+          { project_id: projectId, user_id: uid, mission_id: "m3", task_key: "compare_concepts", label: "Compare and discuss with Atlas", status: "done", approved_at: new Date().toISOString() },
           { project_id: projectId, user_id: uid, mission_id: "m3", task_key: "approve_brief", label: "Approve the Product Brief", status: "done", approved_at: new Date().toISOString() },
         ] as never,
         { onConflict: "project_id,mission_id,task_key" },
@@ -96,8 +96,8 @@ export function ProductConceptEngine({ projectId }: { projectId: string }) {
         <CardContent className="space-y-3 py-8 text-center">
           <Package className="mx-auto h-6 w-6 text-primary" />
           <div>
-            <div className="text-sm font-medium">Nova hasn't drafted concepts yet</div>
-            <p className="text-xs text-muted-foreground">Costs 2 credits. Nova returns 3 distinct product options.</p>
+            <div className="text-sm font-medium">Atlas hasn't drafted concepts yet</div>
+            <p className="text-xs text-muted-foreground">Costs 2 credits. Atlas returns 3 distinct product options.</p>
           </div>
           <Button onClick={run} disabled={running}>
             {running ? <><Loader2 className="mr-1 h-4 w-4 animate-spin" /> Drafting…</> : <><Sparkles className="mr-1 h-4 w-4" /> Draft 3 concepts</>}

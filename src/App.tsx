@@ -21,7 +21,7 @@ import OAuthConsent from "./pages/OAuthConsent";
 import AgentConnect from "./pages/agents/AgentConnect";
 import PlaybookPage from "./pages/playbooks/PlaybookPage";
 
-// Nova (MVP 2.0 primary journey)
+// Atlas (MVP 2.0 primary journey)
 import OnboardingChat from "./pages/nova/OnboardingChat";
 import NovaDashboard from "./pages/nova/NovaDashboard";
 import BusinessHQ from "./pages/hq/BusinessHQ";
@@ -137,7 +137,7 @@ const App = () => (
             <Route path="/p/:slug" element={<PublicSalesPage />} />
             <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
 
-            {/* Nova (MVP 2.0 primary journey) */}
+            {/* Atlas (MVP 2.0 primary journey) */}
             <Route path="/onboarding" element={<OnboardingChat />} />
             <Route path="/dashboard" element={<NovaDashboard />} />
             <Route path="/hq" element={<BusinessHQ />} />

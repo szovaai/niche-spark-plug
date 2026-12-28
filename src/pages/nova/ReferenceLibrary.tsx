@@ -90,7 +90,7 @@ export default function ReferenceLibrary() {
           </Button>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <BookMarked className="h-3.5 w-3.5 text-primary" />
-            Everything Nova has generated for this project
+            Everything Atlas has generated for this project
           </div>
         </div>
 
@@ -162,7 +162,7 @@ export default function ReferenceLibrary() {
         {Object.keys(grouped).length === 0 ? (
           <Card>
             <CardContent className="py-8 text-center text-sm text-muted-foreground">
-              Nothing filed yet. As you complete missions, everything Nova generates lands here.
+              Nothing filed yet. As you complete missions, everything Atlas generates lands here.
             </CardContent>
           </Card>
         ) : (

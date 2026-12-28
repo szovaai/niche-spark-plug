@@ -130,7 +130,7 @@ export default function BlueprintPage() {
           <div className="text-xs uppercase tracking-wide text-primary">Business Blueprint</div>
           <h1 className="mt-1 text-2xl font-semibold">{projectName}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Nova's persistent memory for this project. Every mission updates this — you can edit anything by hand.
+            Atlas's persistent memory for this project. Every mission updates this — you can edit anything by hand.
           </p>
         </div>
 

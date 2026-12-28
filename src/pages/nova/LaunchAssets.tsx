@@ -63,7 +63,7 @@ export default function LaunchAssets() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Email Launch Engine</h1>
           <p className="text-sm text-muted-foreground">
-            This is your launch's voice. Nova writes on-brand sequences and repurposes every
+            This is your launch's voice. Atlas writes on-brand sequences and repurposes every
             email into X, LinkedIn, Facebook, Instagram, TikTok, and YouTube Shorts —
             feeding straight into Mission 9 (Content Machine).
           </p>
@@ -112,7 +112,7 @@ export default function LaunchAssets() {
                     >
                       {busy ? (
                         <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Nova is writing…
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Atlas is writing…
                         </>
                       ) : list.length ? (
                         <>
@@ -136,7 +136,7 @@ export default function LaunchAssets() {
                 {!loading && list.length === 0 && !busy && (
                   <Card className="border-dashed">
                     <CardContent className="p-8 text-center text-sm text-muted-foreground">
-                      No {cfg.label.toLowerCase()} emails yet. Hit generate and Nova will
+                      No {cfg.label.toLowerCase()} emails yet. Hit generate and Atlas will
                       draft the full sequence.
                     </CardContent>
                   </Card>

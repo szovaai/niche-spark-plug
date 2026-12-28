@@ -14,7 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import {
-  RUN_MODES, canTransition, planRun, runSpend, validCeiling,
+  RUN_MODES, AUTOMATION_LOCK_REASON, canTransition, planRun, runSpend, validCeiling,
   type PlaybookRun, type RunAction, type RunMode, type RunStatus,
 } from "@/lib/execution";
 import { DIGITAL_PRODUCT_PLAYBOOK as PB, type StepState } from "@/lib/playbooks";
@@ -33,9 +33,11 @@ function describeAction(a: RunAction): string {
     case "cancelled": return "This run was cancelled. Start a new run to continue.";
     case "completed": return "This run is complete.";
     case "all_steps_done": return "Every step is done. You can mark the run complete.";
+    case "version_mismatch": return "This run uses an older playbook. Cancel it and start a new planning run; no steps are authorized.";
+    case "execution_locked": return `Step ${a.step.order} (${a.step.title}) requires generation. Automatic execution is locked; this approval has not started or paid for any work.`;
     case "approve": return `Waiting for your approval to start step ${a.step.order}: ${a.step.title}.`;
     case "ceiling": return `Step ${a.step.order} (${a.step.title}) uses credits, and this run has used ${a.spent} of its ${a.ceiling}-credit ceiling. Raise the ceiling to continue.`;
-    case "work": return `Step ${a.step.order} is cleared to work on: ${a.step.title}.`;
+    case "work": return `Suggested manual step ${a.step.order}: ${a.step.title}. No job has been started.`;
   }
 }
 
@@ -49,15 +51,18 @@ export default function RunPanel({ projectId, state }: { projectId: string; stat
     queryKey: ["playbook-run", projectId],
     queryFn: async () => {
       const { data: run, error } = await supabase
-        .from("playbook_runs").select("id, mode, status, credit_ceiling, playbook_version, created_at")
+        .from("playbook_runs").select("id, mode, status, credit_ceiling, playbook_version, created_at, ended_at")
         .eq("project_id", projectId).order("created_at", { ascending: false }).limit(1).maybeSingle();
       if (error) throw error;
       if (!run) return { run: null, approved: [] as string[], spent: 0, failed: 0 };
+      let taskQuery = supabase.from("nova_tasks").select("status, credit_cost").eq("project_id", projectId).gte("created_at", run.created_at);
+      if (run.ended_at) taskQuery = taskQuery.lte("created_at", run.ended_at);
       const [approvals, tasks] = await Promise.all([
         supabase.from("playbook_run_approvals").select("step_id").eq("run_id", run.id),
-        supabase.from("nova_tasks").select("status, credit_cost").eq("project_id", projectId).gte("created_at", run.created_at).limit(1000),
+        taskQuery.limit(1000),
       ]);
       if (approvals.error || tasks.error) throw approvals.error ?? tasks.error;
+      if (tasks.data.length >= 1000) throw new Error("Task history exceeds the planning summary limit; no spending decision can be made.");
       return { run, approved: approvals.data.map((a) => a.step_id), ...runSpend(tasks.data) };
     },
   });
@@ -95,7 +100,7 @@ export default function RunPanel({ projectId, state }: { projectId: string; stat
   const start = useMutation({
     mutationFn: async () => {
       const credit_ceiling = Number(ceiling);
-      if (!validCeiling(credit_ceiling)) throw new Error("ceiling");
+      if (!validCeiling(credit_ceiling) || credit_ceiling !== 0) throw new Error("Automatic spending locked");
       const { error } = await supabase.from("playbook_runs").insert({
         project_id: projectId, user_id: user!.id, playbook_id: PB.id, playbook_version: PB.version, mode, credit_ceiling,
       });
@@ -109,9 +114,10 @@ export default function RunPanel({ projectId, state }: { projectId: string; stat
   const update = useMutation({
     mutationFn: async (change: { status?: RunStatus; mode?: RunMode; credit_ceiling?: number }) => {
       if (change.status && !canTransition(run!.status as RunStatus, change.status)) throw new Error("transition");
-      if (change.credit_ceiling !== undefined && !validCeiling(change.credit_ceiling)) throw new Error("ceiling");
-      const { error } = await supabase.from("playbook_runs").update(change).eq("id", run!.id);
-      if (error) throw error;
+      if (change.status === "completed") throw new Error("Asset verification required");
+      if (change.credit_ceiling !== undefined && change.credit_ceiling !== 0) throw new Error("Automatic spending locked");
+      const { data, error } = await supabase.from("playbook_runs").update(change).eq("id", run!.id).eq("status", run!.status).select("id").single();
+      if (error || !data) throw error ?? new Error("Run changed; refresh and try again");
       if (change.status) await log(`playbook_run.${change.status}`, {});
       if (change.mode) await log("playbook_run.mode_changed", { mode: change.mode });
       if (change.credit_ceiling !== undefined) await log("playbook_run.ceiling_changed", { credit_ceiling: change.credit_ceiling });
@@ -150,9 +156,9 @@ export default function RunPanel({ projectId, state }: { projectId: string; stat
   const ceilingField = (id: string) => (
     <div className="space-y-1.5">
       <label htmlFor={id} className="text-sm font-medium">Spending ceiling (credits)</label>
-      <Input id={id} type="number" inputMode="numeric" min={0} max={10000} step={1} value={ceiling} onChange={(e) => setCeiling(e.target.value)} disabled={busy} />
+      <Input id={id} type="number" inputMode="numeric" min={0} max={0} step={1} value={ceiling} disabled />
       <p className="text-xs text-muted-foreground">
-        {validCeiling(ceilingNumber) ? "Steps that use credits stop here once this many are spent. 0 means no step may spend." : "Enter a whole number from 0 to 10,000."}
+        Automatic spending is locked at 0 for new runs. Manual tool usage is separate and is not capped by this planning run.
       </p>
     </div>
   );
@@ -164,12 +170,13 @@ export default function RunPanel({ projectId, state }: { projectId: string; stat
           <h2 className="text-lg font-semibold">Run</h2>
           {run && <Badge variant={run.status === "active" ? "default" : "secondary"} data-testid="run-status">{STATUS_LABEL[run.status as RunStatus]}</Badge>}
         </div>
+        <div className="rounded-lg border border-primary/30 p-3 text-sm" data-testid="automation-lock"><p className="font-semibold">Planning only — automatic execution locked</p><p className="text-muted-foreground mt-1">{AUTOMATION_LOCK_REASON}</p></div>
 
         {!open ? (
           <>
             <p className="text-sm text-muted-foreground">
               {run ? `The last run was ${STATUS_LABEL[run.status as RunStatus].toLowerCase()}. ` : ""}
-              Start a run to work through the playbook with approval checkpoints and a spending ceiling.
+              Start a planning run to record approval checkpoints. It does not execute jobs, publish, send emails or charge credits.
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               {modePicker(mode, setMode, "run-mode-new")}
@@ -191,13 +198,11 @@ export default function RunPanel({ projectId, state }: { projectId: string; stat
                   </Button>
                 </>
               )}
-              {action!.kind === "all_steps_done" && (
-                <Button size="sm" onClick={() => update.mutate({ status: "completed" })} disabled={busy}>Mark run complete</Button>
-              )}
+              {action!.kind === "all_steps_done" && <p className="text-xs text-muted-foreground">Asset verification is required before completion can be recorded.</p>}
             </div>
 
             <p className="text-sm" data-testid="run-credits">
-              {runQuery.data.spent} of {run.credit_ceiling} credits used in this run
+              {runQuery.data.spent} task credits charged during this run's time window · automatic execution locked
               {runQuery.data.failed > 0 && <span className="text-muted-foreground"> · {runQuery.data.failed} failed generation{runQuery.data.failed === 1 ? "" : "s"}, not charged and not retried automatically</span>}
             </p>
 
@@ -205,9 +210,7 @@ export default function RunPanel({ projectId, state }: { projectId: string; stat
               {modePicker(run.mode as RunMode, (m) => update.mutate({ mode: m }), "run-mode")}
               <div className="space-y-2">
                 {ceilingField("run-ceiling")}
-                <Button size="sm" variant="outline" disabled={busy || !validCeiling(ceilingNumber) || ceilingNumber === run.credit_ceiling} onClick={() => update.mutate({ credit_ceiling: ceilingNumber })}>
-                  Save ceiling
-                </Button>
+                {run.credit_ceiling > 0 && <Button size="sm" variant="outline" disabled={busy} onClick={() => update.mutate({ credit_ceiling: 0 })}>Reset legacy ceiling to 0</Button>}
               </div>
             </div>
 

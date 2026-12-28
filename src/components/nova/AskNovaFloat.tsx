@@ -1,19 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Mic, MicOff, Volume2, VolumeX, X, Loader2 } from "lucide-react";
-import { NovaChat } from "@/components/nova/NovaChat";
+import { AtlasConversation } from "@/components/nova/AtlasConversation";
+import { useActiveProject } from "@/hooks/useActiveProject";
+import { useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
-const LS_KEY = "nova.global_conversation_id";
-
-export function AskNovaFloat() {
+export function AskNovaFloat({ embedded = false, projectId: selectedProject, projectName }: { embedded?: boolean; projectId?: string | null; projectName?: string }) {
   const { user, session } = useAuth();
+  const active = useActiveProject();
+  const location = useLocation();
+  const routeProject = location.pathname.match(/^\/project\/([^/]+)/)?.[1];
+  const projectId = selectedProject !== undefined ? selectedProject : routeProject ?? active.data?.id ?? null;
   const [open, setOpen] = useState(false);
-  const [conversationId, setConversationId] = useState<string | null>(null);
-  const [voiceOut, setVoiceOut] = useState(true);
+  const [draft, setDraft] = useState<string>();
+  const [voiceOut, setVoiceOut] = useState(false);
   const [recording, setRecording] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
   const [pendingInput, setPendingInput] = useState<string | undefined>();
@@ -21,32 +24,19 @@ export function AskNovaFloat() {
   const chunksRef = useRef<Blob[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Ensure a global (non-project) conversation exists for this user
   useEffect(() => {
-    if (!user || !open || conversationId) return;
-    const cached = localStorage.getItem(`${LS_KEY}:${user.id}`);
-    if (cached) {
-      setConversationId(cached);
-      return;
-    }
-    (async () => {
-      const { data, error } = await supabase
-        .from("nova_conversations")
-        .insert({ user_id: user.id, project_id: null, title: "Ask Nova" })
-        .select("id")
-        .single();
-      if (error || !data) {
-        toast.error("Couldn't start Nova.");
-        return;
-      }
-      localStorage.setItem(`${LS_KEY}:${user.id}`, data.id);
-      setConversationId(data.id);
-    })();
-  }, [user, open, conversationId]);
+    const show = (event: Event) => {
+      setDraft((event as CustomEvent<{ draft?: string }>).detail?.draft);
+      setOpen(true);
+    };
+    window.addEventListener("atlas:open", show);
+    return () => window.removeEventListener("atlas:open", show);
+  }, []);
 
   const stopSpeaking = useCallback(() => {
     if (audioRef.current) {
       audioRef.current.pause();
+      if (audioRef.current.src.startsWith("blob:")) URL.revokeObjectURL(audioRef.current.src);
       audioRef.current.src = "";
       audioRef.current = null;
     }
@@ -70,6 +60,7 @@ export function AskNovaFloat() {
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
         const audio = new Audio(url);
+        audio.onended = () => URL.revokeObjectURL(url);
         audioRef.current = audio;
         audio.play().catch(() => {});
       } catch (e) {
@@ -81,6 +72,10 @@ export function AskNovaFloat() {
 
   const startRecording = useCallback(async () => {
     stopSpeaking();
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      toast.error("Voice recording is not supported in this browser. You can still type to Atlas.");
+      return;
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mime = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "audio/mp4";
@@ -140,33 +135,56 @@ export function AskNovaFloat() {
     setRecording(false);
   }, []);
 
+  useEffect(() => () => {
+    const recorder = recorderRef.current;
+    if (recorder) {
+      recorder.onstop = null;
+      if (recorder.state !== "inactive") recorder.stop();
+      recorder.stream.getTracks().forEach((track) => track.stop());
+    }
+    stopSpeaking();
+  }, [stopSpeaking]);
+
+  const close = () => {
+    const recorder = recorderRef.current;
+    if (recorder) {
+      recorder.onstop = null;
+      if (recorder.state !== "inactive") recorder.stop();
+      recorder.stream.getTracks().forEach((track) => track.stop());
+      recorderRef.current = null;
+    }
+    setRecording(false);
+    stopSpeaking();
+    setOpen(false);
+  };
+
   if (!user) return null;
 
   return (
     <>
       {/* Floating button */}
-      {!open && (
+      {!open && !embedded && (
         <button
           onClick={() => setOpen(true)}
           className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-primary-foreground shadow-lg shadow-primary/30 backdrop-blur hover:scale-105 transition-transform"
-          aria-label="Ask Nova"
+          aria-label="Ask Atlas"
         >
           <Sparkles className="h-4 w-4" />
-          <span className="text-sm font-medium">Ask Nova</span>
+          <span className="text-sm font-medium">Ask Atlas</span>
         </button>
       )}
 
       {/* Panel */}
-      {open && (
-        <div className="fixed bottom-6 right-6 z-50 flex h-[70vh] max-h-[640px] w-[min(420px,calc(100vw-2rem))] flex-col rounded-2xl border border-border/40 bg-background/95 shadow-2xl backdrop-blur-xl">
+      {(open || embedded) && (
+        <div className={cn("flex flex-col rounded-2xl border border-primary/30 bg-background/95 shadow-2xl backdrop-blur-xl", embedded ? "h-[540px] w-full" : "fixed bottom-4 right-4 z-50 h-[70vh] max-h-[640px] w-[min(420px,calc(100vw-2rem))]")} data-testid="atlas-panel">
           <div className="flex items-center justify-between border-b border-border/30 px-4 py-3">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15">
                 <Sparkles className="h-4 w-4 text-primary" />
               </div>
               <div>
-                <div className="text-sm font-semibold">Nova</div>
-                <div className="text-xs text-muted-foreground">Your AI launch coach</div>
+                <div className="text-sm font-semibold">Atlas</div>
+                <div className="text-xs text-muted-foreground">{projectName ?? (projectId === active.data?.id ? active.data?.project_name : null) ?? (projectId ? "Business conversation" : "Your AI business partner")}</div>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -180,23 +198,23 @@ export function AskNovaFloat() {
                     return !v;
                   });
                 }}
-                aria-label={voiceOut ? "Mute Nova's voice" : "Unmute Nova's voice"}
+                aria-label={voiceOut ? "Mute Atlas's voice" : "Unmute Atlas's voice"}
                 title={voiceOut ? "Voice reply: on" : "Voice reply: off"}
               >
                 {voiceOut ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4 text-muted-foreground" />}
               </Button>
-              <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setOpen(false)} aria-label="Close">
+              {!embedded && <Button variant="ghost" size="icon" className="h-8 w-8" onClick={close} aria-label="Close Atlas">
                 <X className="h-4 w-4" />
-              </Button>
+              </Button>}
             </div>
           </div>
 
           <div className="flex-1 overflow-hidden">
-            {conversationId ? (
-              <NovaChat
-                conversationId={conversationId}
-                agentType="nova_manager"
-                placeholder="Ask Nova anything…"
+              <AtlasConversation
+                key={projectId ?? "general"}
+                projectId={projectId}
+                draftInput={draft}
+                onDraftConsumed={() => setDraft(undefined)}
                 onAssistantFinish={(text) => void speak(text)}
                 externalInput={pendingInput}
                 onExternalInputConsumed={() => setPendingInput(undefined)}
@@ -221,11 +239,6 @@ export function AskNovaFloat() {
                   </Button>
                 }
               />
-            ) : (
-              <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Waking Nova…
-              </div>
-            )}
           </div>
         </div>
       )}

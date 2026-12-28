@@ -89,7 +89,7 @@ export function ValidationEngine({ projectId }: { projectId: string }) {
         { onConflict: "project_id,mission_id" },
       );
     }
-    toast.success("Validated. Nova unlocked Mission 3.");
+    toast.success("Validated. Atlas unlocked Mission 3.");
   };
 
   if (loading) return <div className="flex justify-center py-6"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
@@ -100,8 +100,8 @@ export function ValidationEngine({ projectId }: { projectId: string }) {
         <CardContent className="space-y-3 py-8 text-center">
           <Shield className="mx-auto h-6 w-6 text-primary" />
           <div>
-            <div className="text-sm font-medium">Nova hasn't validated yet</div>
-            <p className="text-xs text-muted-foreground">Costs 2 credits. Nova returns a scored, honest verdict.</p>
+            <div className="text-sm font-medium">Atlas hasn't validated yet</div>
+            <p className="text-xs text-muted-foreground">Costs 2 credits. Atlas returns a scored, honest verdict.</p>
           </div>
           <Button onClick={run} disabled={running}>
             {running ? <><Loader2 className="mr-1 h-4 w-4 animate-spin" /> Validating…</> : <><Shield className="mr-1 h-4 w-4" /> Run validation</>}
@@ -168,7 +168,7 @@ export function ValidationEngine({ projectId }: { projectId: string }) {
         </div>
 
         <div className="rounded-md border border-primary/20 bg-primary/[0.04] p-3">
-          <div className="text-[10px] uppercase text-primary">Nova recommends</div>
+          <div className="text-[10px] uppercase text-primary">Atlas recommends</div>
           <p className="mt-0.5 text-foreground/90">{report.recommended_next_step}</p>
         </div>
 

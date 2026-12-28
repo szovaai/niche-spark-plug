@@ -294,7 +294,7 @@ var MISSIONS = [
     phaseIndex: 1,
     label: "Business Discovery",
     headline: "Get clear on you before we build anything.",
-    promise: "Nova learns your skills, time, budget, and goals so every recommendation fits your reality.",
+    promise: "Atlas learns your skills, time, budget, and goals so every recommendation fits your reality.",
     weight: 5,
     tasks: [
       { key: "founder_profile_complete", label: "Complete your founder profile" },
@@ -307,11 +307,11 @@ var MISSIONS = [
     phaseIndex: 1,
     label: "Find Your Opportunity",
     headline: "Uncover 3-5 evidence-based niche opportunities.",
-    promise: "Nova cross-references your skills with real demand signals and returns opportunities you can actually pursue.",
+    promise: "Atlas cross-references your skills with real demand signals and returns opportunities you can actually pursue.",
     weight: 10,
     tasks: [
       { key: "run_opportunity_research", label: "Run opportunity research" },
-      { key: "review_shortlist", label: "Review Nova's shortlist" },
+      { key: "review_shortlist", label: "Review Atlas's shortlist" },
       { key: "select_opportunity", label: "Select one opportunity to pursue" }
     ],
     primaryAction: { label: "Open research", href: (id) => `/tools/opportunities?project=${id}` }
@@ -336,11 +336,11 @@ var MISSIONS = [
     phaseIndex: 3,
     label: "Choose the Product",
     headline: "Pick a focused digital-product concept.",
-    promise: "Nova drafts three strong product options \u2014 you pick the one you'd be proud to launch.",
+    promise: "Atlas drafts three strong product options \u2014 you pick the one you'd be proud to launch.",
     weight: 10,
     tasks: [
       { key: "generate_concepts", label: "Generate 3 product concepts" },
-      { key: "compare_concepts", label: "Compare and discuss with Nova" },
+      { key: "compare_concepts", label: "Compare and discuss with Atlas" },
       { key: "approve_brief", label: "Approve the Product Brief" }
     ]
   },
@@ -395,7 +395,7 @@ var MISSIONS = [
     phaseIndex: 4,
     label: "Choose Funnel & Payments",
     headline: "Pick the right selling platform and connect payments.",
-    promise: "Nova recommends fast/starter/advanced based on your budget and offer \u2014 never one-size-fits-all.",
+    promise: "Atlas recommends fast/starter/advanced based on your budget and offer \u2014 never one-size-fits-all.",
     weight: 10,
     tasks: [
       { key: "funnel_path", label: "Select funnel path" },
@@ -408,7 +408,7 @@ var MISSIONS = [
     phase: "Phase 5 \xB7 Launch Assets",
     phaseIndex: 5,
     label: "Email Engine",
-    headline: "Nova drafts your full Email Launch Engine.",
+    headline: "Atlas drafts your full Email Launch Engine.",
     promise: "Origin, Insight, Launch, and Value sequences \u2014 plus auto-repurposed social content.",
     weight: 5,
     tasks: [
@@ -451,11 +451,11 @@ var MISSIONS = [
     phaseIndex: 6,
     label: "Improve",
     headline: "Review results and refine what worked.",
-    promise: "Post-launch retro with Nova \u2014 what to double down on, what to fix, what to drop.",
+    promise: "Post-launch retro with Atlas \u2014 what to double down on, what to fix, what to drop.",
     weight: 5,
     tasks: [
       { key: "capture_metrics", label: "Capture launch metrics" },
-      { key: "retro_session", label: "Run a retro with Nova" }
+      { key: "retro_session", label: "Run a retro with Atlas" }
     ]
   }
 ];
@@ -864,17 +864,21 @@ import { defineTool as defineTool12 } from "npm:@lovable.dev/mcp-js@0.23.0";
 import { z as z9 } from "npm:zod@^4.4.3";
 
 // src/lib/execution.ts
+var AUTOMATIC_EXECUTION_ENABLED = false;
 function needsApproval(step, mode) {
   if (step.approval.high_consequence) return true;
+  if (step.approval.level === "owner_required") return true;
   if (mode === "guided") return true;
   if (mode === "assisted") return step.approval.level === "owner_required";
   return false;
 }
 function planRun(pb, run, state, approvedStepIds, spentCredits) {
   if (run.status !== "active") return { kind: run.status };
+  if (run.playbook_version && run.playbook_version !== pb.version) return { kind: "version_mismatch" };
   const step = nextStep(pb, state);
   if (!step) return { kind: "all_steps_done" };
   if (needsApproval(step, run.mode) && !approvedStepIds.includes(step.id)) return { kind: "approve", step };
+  if (step.budget.spends_credits && !AUTOMATIC_EXECUTION_ENABLED) return { kind: "execution_locked", step };
   const spent = Number.isFinite(spentCredits) && spentCredits > 0 ? spentCredits : 0;
   if (step.budget.spends_credits && spent >= run.credit_ceiling) return { kind: "ceiling", step, spent, ceiling: run.credit_ceiling };
   return { kind: "work", step };

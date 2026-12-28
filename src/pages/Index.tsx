@@ -54,7 +54,7 @@ const CheckList = ({ items, columns = false }: { items: string[]; columns?: bool
 const getProgressText = (pct: number) => {
   if (pct < 25) return "Your Idea. Your AI Agent. Your Next Business.";
   if (pct < 50) return "One intelligent system, from idea to launch";
-  if (pct < 75) return "Meet Nova and the playbooks";
+  if (pct < 75) return "Meet Atlas and the playbooks";
   return "Choose your Empire";
 };
 
@@ -183,7 +183,7 @@ const PLANS = [
     cta: "Start for Free",
     items: [
       "Business idea exploration", "Basic opportunity research", "Personalized business blueprint",
-      "Access to Nova", "Limited AI generation credits",
+      "Access to Atlas", "Limited AI generation credits",
     ],
   },
   {
@@ -481,9 +481,9 @@ const Index = () => {
               <Bot className="w-4 h-4 text-primary" />
               <span className="text-sm gradient-text font-medium">You're not building alone</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Meet Nova — Your Personal AI Business Mentor</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Meet Atlas — Your Personal AI Business Mentor</h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              Nova is your integrated AI business mentor, designed to help you navigate your next steps, remember important business decisions and keep your project organized.
+              Atlas is your integrated AI business mentor, designed to help you navigate your next steps, remember important business decisions and keep your project organized.
             </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
               {["Ask questions.", "Explore opportunities.", "Review your strategy.", "Identify what needs to happen next."].map((line) => (
@@ -731,7 +731,7 @@ const Index = () => {
             Empire AI
           </span>
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
-            <button onClick={() => navigate("/coach")} className="hover:text-foreground transition-colors">Nova</button>
+            <button onClick={() => navigate("/coach")} className="hover:text-foreground transition-colors">Atlas</button>
             <button onClick={() => navigate("/dashboard")} className="hover:text-foreground transition-colors">Dashboard</button>
             <button onClick={scrollToPricing} className="hover:text-foreground transition-colors">Pricing</button>
           </div>

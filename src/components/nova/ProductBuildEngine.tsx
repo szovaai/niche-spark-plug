@@ -64,7 +64,7 @@ export function ProductBuildEngine({ projectId, readOnly = false }: { projectId:
       const { data, error: generationError } = await supabase.functions.invoke("generate-product-outline", { body: { project_id: projectId } });
       if (generationError) throw generationError;
       const next = parseManuscript(data);
-      if (!next) throw new Error("Nova returned an incomplete outline.");
+      if (!next) throw new Error("Atlas returned an incomplete outline.");
       await persist({ ...next, assets: outline?.assets }); setExpanded(0); toast.success("Outline saved online.");
     } catch (e) { toast.error(e instanceof Error ? e.message : "Couldn't generate the outline."); }
     finally { setBusy(false); }

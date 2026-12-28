@@ -82,7 +82,7 @@ export default function PlaybookPage() {
           <p className="text-xs uppercase tracking-[0.2em] text-primary font-semibold">Manage</p>
           <h1 className="text-3xl font-bold mt-1">{PB.title}</h1>
           <p className="text-muted-foreground mt-2">
-            {PB.summary} You, Nova and any AI agent you connect all follow this same plan.
+            {PB.summary} You, Atlas and any AI agent you connect all follow this same plan.
           </p>
           <p className="text-xs text-muted-foreground mt-2">Version {PB.version}</p>
         </header>

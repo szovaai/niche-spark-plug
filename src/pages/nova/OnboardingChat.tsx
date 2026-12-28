@@ -95,7 +95,7 @@ export default function OnboardingChat() {
             <Sparkles className="h-4 w-4 text-primary" />
           </div>
           <div className="flex-1">
-            <div className="text-sm font-medium">Nova · Founder Profile</div>
+            <div className="text-sm font-medium">Atlas · Founder Profile</div>
             <Progress value={progress} className="mt-1 h-1" />
           </div>
           <div className="text-xs text-muted-foreground">
@@ -116,7 +116,7 @@ export default function OnboardingChat() {
             >
               <Card className="border-border/30 bg-muted/20">
                 <CardContent className="p-5">
-                  <div className="mb-1 text-xs font-medium uppercase tracking-wide text-primary">Nova</div>
+                  <div className="mb-1 text-xs font-medium uppercase tracking-wide text-primary">Atlas</div>
                   <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/90">
                     {askText}
                   </p>

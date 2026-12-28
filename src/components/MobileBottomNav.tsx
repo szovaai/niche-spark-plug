@@ -9,7 +9,7 @@ import {
 
 const items = [
   { label: "Home", icon: LayoutDashboard, path: "/dashboard", tip: "Dashboard" },
-  { label: "Nova", icon: MessageCircle, path: "/coach", tip: "Talk to Nova" },
+  { label: "Atlas", icon: MessageCircle, path: "/coach", tip: "Talk to Atlas" },
   { label: "Build", icon: Wand2, path: "/tools/wizard", tip: "Power Tools · Product Builder" },
   { label: "Radar", icon: Radar, path: "/tools/opportunities", tip: "Power Tools · Profit Radar" },
   { label: "Settings", icon: Settings, path: "/settings", tip: "Settings & account" },

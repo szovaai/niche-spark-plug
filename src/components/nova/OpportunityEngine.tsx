@@ -64,7 +64,7 @@ export function OpportunityEngine({
       if (error) throw error;
       const opps = (data as { opportunities?: Opportunity[] })?.opportunities ?? [];
       setItems(opps);
-      toast.success(`Nova found ${opps.length} opportunities.`);
+      toast.success(`Atlas found ${opps.length} opportunities.`);
     } catch (e) {
       console.error(e);
       toast.error("Couldn't generate opportunities. Try again.");
@@ -91,7 +91,7 @@ export function OpportunityEngine({
             user_id: uid,
             mission_id: "m1",
             task_key: "review_shortlist",
-            label: "Review Nova's shortlist",
+            label: "Review Atlas's shortlist",
             status: "done",
             approved_at: new Date().toISOString(),
           },
@@ -137,9 +137,9 @@ export function OpportunityEngine({
         <CardContent className="space-y-3 py-8 text-center">
           <Sparkles className="mx-auto h-6 w-6 text-primary" />
           <div>
-            <div className="text-sm font-medium">Nova hasn't researched yet</div>
+            <div className="text-sm font-medium">Atlas hasn't researched yet</div>
             <p className="text-xs text-muted-foreground">
-              Costs 2 credits. Nova returns 4 tailored niches based on your founder profile.
+              Costs 2 credits. Atlas returns 4 tailored niches based on your founder profile.
             </p>
           </div>
           <Button onClick={run} disabled={running}>
@@ -161,7 +161,7 @@ export function OpportunityEngine({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <div className="text-sm font-medium">Nova's shortlist</div>
+        <div className="text-sm font-medium">Atlas's shortlist</div>
         <Button variant="ghost" size="sm" onClick={run} disabled={running}>
           {running ? <Loader2 className="h-4 w-4 animate-spin" /> : "Re-run (2 credits)"}
         </Button>

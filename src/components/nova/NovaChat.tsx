@@ -12,6 +12,8 @@ import { toast } from "sonner";
 
 type Props = {
   conversationId: string;
+  draftInput?: string;
+  onDraftConsumed?: () => void;
   projectId?: string | null;
   initialMessages?: UIMessage[];
   agentType?: string;
@@ -31,10 +33,12 @@ function messageText(m: UIMessage): string {
 
 export function NovaChat({
   conversationId,
+  draftInput,
+  onDraftConsumed,
   projectId,
   initialMessages = [],
   agentType = "nova_manager",
-  placeholder = "Reply to Nova…",
+  placeholder = "Reply to Atlas…",
   onAssistantFinish,
   composerExtra,
   externalInput,
@@ -71,7 +75,7 @@ export function NovaChat({
     },
     onError: (e) => {
       console.error("[NovaChat]", e);
-      toast.error("Nova hit a snag. Try again in a moment.");
+      toast.error("Atlas hit a snag. Try again in a moment.");
     },
   });
 
@@ -83,6 +87,10 @@ export function NovaChat({
     setInput("");
     await sendMessage({ text });
   }, [input, isBusy, sendMessage]);
+
+  useEffect(() => {
+    if (draftInput) { setInput(draftInput); onDraftConsumed?.(); }
+  }, [draftInput, onDraftConsumed]);
 
   // External input injection (e.g., from voice transcription)
   useEffect(() => {
@@ -113,7 +121,7 @@ export function NovaChat({
         {messages.length === 0 && (
           <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 text-sm text-muted-foreground">
             <Sparkles className="mb-2 h-4 w-4 text-primary" />
-            Nova is ready. Say hi to get started.
+            Atlas is ready. Say hi to get started.
           </div>
         )}
         {messages.map((m) => (
@@ -168,6 +176,7 @@ export function NovaChat({
             ref={textareaRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            aria-label="Message Atlas"
             placeholder={placeholder}
             className="min-h-[52px] resize-none"
             onKeyDown={(e) => {
@@ -183,7 +192,7 @@ export function NovaChat({
               Stop
             </Button>
           ) : (
-            <Button type="submit" disabled={!input.trim()}>
+            <Button type="submit" aria-label="Send message" disabled={!input.trim()}>
               <Send className="h-4 w-4" />
             </Button>
           )}

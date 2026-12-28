@@ -123,7 +123,7 @@ export default function ProjectWorkspace() {
           <Card className="h-[calc(100vh-220px)] overflow-hidden">
             <CardHeader className="border-b border-border/20 py-3">
               <CardTitle className="flex items-center gap-2 text-sm font-medium">
-                <Sparkles className="h-4 w-4 text-primary" /> Talk to Nova
+                <Sparkles className="h-4 w-4 text-primary" /> Talk to Atlas
               </CardTitle>
             </CardHeader>
             <CardContent className="h-[calc(100%-49px)] p-0">
@@ -153,7 +153,7 @@ export default function ProjectWorkspace() {
               <CardTitle className="text-sm">Email Engine</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm text-muted-foreground">
-              <p>Nova drafts your full Email Launch Engine — Origin, Insight, Launch, Value — and auto-repurposes every email into 6 social channels for Mission 9.</p>
+              <p>Atlas drafts your full Email Launch Engine — Origin, Insight, Launch, Value — and auto-repurposes every email into 6 social channels for Mission 9.</p>
               <Button size="sm" variant="outline" className="w-full" onClick={() => navigate(`/project/${project.id}/launch-assets`)}>
                 Open Email Launch Engine
               </Button>
@@ -165,7 +165,7 @@ export default function ProjectWorkspace() {
             </CardHeader>
             <CardContent className="space-y-2 text-sm text-muted-foreground">
               <p>
-                Nova is warming up your Opportunity Research. Once she surfaces three
+                Atlas is warming up your Opportunity Research. Once she surfaces three
                 niches, you'll pick the one that fits.
               </p>
               <p className="text-xs">Coming next: Opportunity Engine (Phase 2).</p>

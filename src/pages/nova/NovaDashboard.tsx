@@ -102,13 +102,13 @@ export default function NovaDashboard() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="mb-1 flex items-center gap-2 text-xs uppercase tracking-wide text-primary">
-              <Sparkles className="h-3 w-3" /> Nova · your AI launch coach
+              <Sparkles className="h-3 w-3" /> Atlas · your AI launch coach
             </div>
             <h1 className="text-2xl font-semibold">Build Your Business One Mission at a Time</h1>
             <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
               Good to see you, {greetingName}. Project Zero guides you from opportunity research to a
               completed product, working funnel, and launch plan. Continue your current mission or ask
-              Nova for help.
+              Atlas for help.
             </p>
           </div>
           <CreditsBadge />
@@ -212,7 +212,7 @@ export default function NovaDashboard() {
               <div className="rounded-md border border-dashed border-border/40 p-8 text-center">
                 <FolderOpen className="mx-auto mb-2 h-6 w-6 text-muted-foreground" />
                 <p className="text-sm text-muted-foreground">
-                  No projects yet. Create one and Nova will meet you there.
+                  No projects yet. Create one and Atlas will meet you there.
                 </p>
               </div>
             ) : (

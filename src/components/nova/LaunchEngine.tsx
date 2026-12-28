@@ -114,7 +114,7 @@ export function LaunchEngine({ projectId }: { projectId: string }) {
       { onConflict: "project_id,mission_id" },
     );
     setLive(true);
-    toast.success("Launch marked live. Nova will meet you at Mission 11.");
+    toast.success("Launch marked live. Atlas will meet you at Mission 11.");
   };
 
   const copyPromo = () => {
@@ -134,7 +134,7 @@ export function LaunchEngine({ projectId }: { projectId: string }) {
     return (
       <Card>
         <CardContent className="py-6 text-center text-sm text-muted-foreground">
-          Finish Missions 4 & 5 first — Nova needs the product and offer before drafting a launch plan.
+          Finish Missions 4 & 5 first — Atlas needs the product and offer before drafting a launch plan.
         </CardContent>
       </Card>
     );
@@ -148,7 +148,7 @@ export function LaunchEngine({ projectId }: { projectId: string }) {
           <div>
             <div className="text-sm font-medium">No launch plan yet</div>
             <p className="text-xs text-muted-foreground">
-              Costs 2 credits. Nova returns a pre-launch, launch-day, and week-one checklist plus a go/no-go and your first promo message.
+              Costs 2 credits. Atlas returns a pre-launch, launch-day, and week-one checklist plus a go/no-go and your first promo message.
             </p>
           </div>
           <Button onClick={run} disabled={running}>
@@ -200,7 +200,7 @@ export function LaunchEngine({ projectId }: { projectId: string }) {
                     {i.priority}
                   </Badge>
                   <Badge variant="outline" className="text-[10px]">
-                    {i.owner === "nova" ? "Nova" : "You"}
+                    {i.owner === "nova" ? "Atlas" : "You"}
                   </Badge>
                 </div>
                 <p className="text-xs text-muted-foreground">{i.detail}</p>

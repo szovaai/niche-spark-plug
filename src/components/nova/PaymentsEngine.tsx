@@ -145,7 +145,7 @@ export function PaymentsEngine({ projectId }: { projectId: string }) {
     return (
       <Card>
         <CardContent className="py-6 text-center text-sm text-muted-foreground">
-          Finish Missions 3–5 first — Nova needs your product and price before choosing payments.
+          Finish Missions 3–5 first — Atlas needs your product and price before choosing payments.
         </CardContent>
       </Card>
     );
@@ -159,7 +159,7 @@ export function PaymentsEngine({ projectId }: { projectId: string }) {
           <div>
             <div className="text-sm font-medium">No payments plan yet</div>
             <p className="text-xs text-muted-foreground">
-              Costs 1 credit. Nova recommends Fast / Starter / Advanced paths with a setup checklist.
+              Costs 1 credit. Atlas recommends Fast / Starter / Advanced paths with a setup checklist.
             </p>
           </div>
           <Button onClick={run} disabled={running}>
