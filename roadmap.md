@@ -127,3 +127,8 @@ Full audit: /mnt/documents/PDF_Empire_MVP3_Audit_and_Plan.md
 - [x] Consolidate duplicate department entries, preserving saved links
 - [x] Add business team membership and safe shared access (read-only reviewers)
 - [x] Run the controlled live smoke test and report actual results — roadmap-validation-report.md
+
+## Public sales experience redesign — January 2
+- [ ] Replace the public-page narrative and layout with the 12-section premium transformation brief, preserving prices and destinations.
+- [ ] Capture privacy-safe real Atlas/HQ previews and verify availability claims.
+- [ ] Check desktop/mobile, ecosystem interaction, FAQ and CTA destinations. Keep unpublished.

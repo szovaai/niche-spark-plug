@@ -1,42 +1,57 @@
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
-import { motion } from "framer-motion";
-import { ArrowRight, Bot, Check, ChevronDown, ListChecks, Package, Users, Zap } from "lucide-react";
+import { ArrowRight, Bot, Check, ChevronDown, Compass, BookOpen, Layers, Megaphone, Palette, Rocket, ShieldCheck, Sparkles, LayoutDashboard, TrendingUp, Users, Zap, GraduationCap, Package, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
 import { useState, useEffect, useId } from "react";
-
-const fadeIn = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.5 },
-};
+import hqPreview from "@/assets/sales/business-hq.asset.json";
+import atlasPreview from "@/assets/sales/atlas.asset.json";
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
   const [open, setOpen] = useState(false);
   const answerId = useId();
-  return (
-    <div className="border border-border/50 rounded-xl overflow-hidden">
-      <h3>
-        <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={answerId}
-          className="w-full flex items-center justify-between p-5 text-left hover:bg-secondary/30 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-          <span className="font-semibold text-foreground pr-4">{q}</span>
-          <ChevronDown aria-hidden="true" className={`w-5 h-5 text-muted-foreground shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
-        </button>
-      </h3>
-      <div id={answerId} hidden={!open} className="px-5 pb-5 text-sm text-muted-foreground leading-relaxed">{a}</div>
-    </div>
-  );
+  return <div className="border-b border-border/70">
+    <h3><button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={answerId} className="w-full flex items-center justify-between py-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+      <span className="font-medium text-foreground pr-4 text-lg">{q}</span><ChevronDown aria-hidden="true" className={`w-5 h-5 text-primary shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+    </button></h3>
+    <div id={answerId} hidden={!open} className="pb-6 text-muted-foreground leading-relaxed">{a}</div>
+  </div>;
 };
 
-const JOURNEY = [
-  { icon: Bot, title: "Bring the question to Atlas", text: "Tell Atlas what people keep asking you. Use the conversation to put your experience into words and explore a useful product idea." },
-  { icon: Users, title: "Choose one buyer and one problem", text: "Decide who you want to help and the question your product will answer. Save those choices in your business blueprint." },
-  { icon: Package, title: "Outline the smallest useful product", text: "Plan a short guide, checklist or worksheet around that one problem. Choose what to include and write a simple offer explaining who it helps." },
-  { icon: ListChecks, title: "Check your choices before creating it", text: "In Business HQ, create and approve a zero-credit Blueprint Readiness Report. It checks your saved choices and highlights missing decisions so you know what to clarify next." },
+const ECOSYSTEM = [
+  { name: "Discover", icon: Compass, status: "Available now", text: "Explore ideas and research questions with Opportunity Intelligence. Check the sources and speak to potential buyers before committing.", output: "A buyer and problem to investigate" },
+  { name: "Create", icon: BookOpen, status: "Available now", text: "Outline and edit guides, workbooks and smaller digital assets in Product Studio. Review every draft before you share it.", output: "A useful product taking shape" },
+  { name: "Brand", icon: Palette, status: "Available now", text: "Use the existing branding and cover tools to develop a product identity. You choose the direction and check the final assets.", output: "A name and visual direction" },
+  { name: "Launch", icon: Rocket, status: "Planning available", text: "Structure your offer, funnel and launch steps. You arrange publishing, payments and delivery. Automated publishing is planned, not operational.", output: "A launch strategy you can act on" },
+  { name: "Market", icon: Megaphone, status: "Drafting available", text: "Draft sales pages, emails and social content from your saved business choices. Review and publish campaigns yourself.", output: "Messaging for your chosen buyer" },
+  { name: "Grow", icon: TrendingUp, status: "Planning available", text: "Review saved work and model scenarios. Simulations are not actual results. Connected growth automation is planned.", output: "Questions and next steps for improvement" },
 ];
+const TEAM = [
+  { name: "Opportunity Intelligence", icon: Compass, detail: "Explore markets, questions and ideas worth investigating.", result: "Choose a direction with more context." },
+  { name: "Product Studio", icon: BookOpen, detail: "Outline, draft and edit guides, workbooks and useful digital assets.", result: "Turn your knowledge into something tangible." },
+  { name: "Funnel & Profit Studio", icon: Layers, detail: "Plan offers and funnel pages. Model scenarios from your assumptions.", result: "See how your business could fit together." },
+  { name: "Sales Copy Intelligence", icon: Megaphone, detail: "Draft sales copy, emails and promotional content from business facts.", result: "Put your offer into words." },
+  { name: "Business HQ", icon: LayoutDashboard, detail: "Keep conversations, decisions, approvals and saved work together.", result: "Know what needs your attention next." },
+];
+const PRODUCTS = [
+  { name: "eBooks", icon: BookOpen, idea: "A focused guide that answers one useful question", label: "Drafting tools available", code: "01" },
+  { name: "Workbooks", icon: FileText, idea: "Practical exercises that help a reader take action", label: "Editing tools available", code: "02" },
+  { name: "Templates", icon: Layers, idea: "Reusable checklists, swipe files and trackers", label: "Selected formats available", code: "03" },
+  { name: "Courses", icon: GraduationCap, idea: "A sequence of lessons built around your expertise", label: "Outline idea · delivery not included", code: "04" },
+  { name: "Business kits", icon: Package, idea: "A small bundle of guides and supporting assets", label: "Toolkit tools available", code: "05" },
+  { name: "AI agent kits", icon: Bot, idea: "Instructions and workflows for a specific task", label: "Product concept · automation planned", code: "06" },
+];
+const FAQS = [
+  { q: "Can I start without a business idea?", a: "Yes. Bring an interest, a skill or a question people ask you. Atlas can help you explore who it might help and what a small first product could include. You decide what to pursue." },
+  { q: "What does Atlas actually do?", a: "Atlas discusses your goals, uses saved business context and helps you plan. The specialist tools support drafting and editing. Atlas is not an autonomous workforce and does not publish or spend for you." },
+  { q: "What is available today?", a: "Atlas, Business HQ, saved blueprints, product editing and existing research, funnel and copy tools are available. Access and AI generation depend on your account and credits. The zero-credit Blueprint Readiness Report checks saved decisions. Automated publishing, paid autonomous execution and future integrations are not operational." },
+  { q: "What does it cost to get started?", a: "Discover is $0 with limited AI generation credits. The Blueprint Readiness Report uses zero credits. Other generation can use credits, so review the displayed cost first. Builder, Launch and Empire prices are reference plans. Paid signup and checkout are not available." },
+  { q: "Will Empire AI validate my business or guarantee sales?", a: "No. Research and planning help you ask better questions. Readiness checks saved choices, not market demand or product quality. You still need to talk to buyers, verify advice and facts, test your product and make your commercial decisions." },
+  { q: "Can Empire AI launch everything for me?", a: "It can help you prepare product drafts, an offer and a launch strategy. You review the work and arrange publishing, payments, customer delivery and marketing. Future integrations and autonomous agents are planned, not live." },
+];
+const SectionHeading = ({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) => <div className="max-w-3xl mx-auto text-center mb-10 md:mb-14"><p className="text-xs md:text-sm font-semibold uppercase tracking-[0.22em] text-primary mb-4">{eyebrow}</p><h2 className="text-3xl md:text-5xl font-semibold tracking-tight leading-[1.12]">{title}</h2>{text && <p className="text-muted-foreground text-base md:text-lg leading-relaxed mt-5">{text}</p>}</div>;
+const Status = ({ children }: { children: React.ReactNode }) => <span className="inline-flex items-center gap-2 text-xs font-medium text-primary rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5"><span className="w-1.5 h-1.5 bg-primary rounded-full" aria-hidden="true" />{children}</span>;
 
 const PLANS = [
   { name: "Discover", price: "$0", tagline: "Start exploring your product idea.", availability: "Free signup available", cta: "Start for Free", items: ["Explore an idea with Atlas", "Save your business blueprint", "Limited AI generation credits"] },
@@ -45,224 +60,94 @@ const PLANS = [
   { name: "Empire", price: "$199", tagline: "Planned for a larger portfolio.", availability: "Paid signup not available", cta: "Join Free to Explore", items: ["Planned scope of up to ten active business workspaces", "Paid access and allowances are not available to purchase"] },
 ];
 
-const FAQS = [
-  { q: "What if I’m not an expert?", a: "Start with a question you can answer from experience. Keep the product small and honest about what it covers. You still need to check your advice and any facts before sharing it." },
-  { q: "What if nobody wants my idea?", a: "Ask potential buyers how they handle the problem now and whether your idea would help. Atlas can help you prepare those questions. The Blueprint Readiness Report checks saved decisions. It cannot prove demand or tell you that people will buy." },
-  { q: "What does it cost to start?", a: "Discover is $0 with limited AI generation credits. The Blueprint Readiness Report uses zero credits. Other AI generation can use credits, so check the cost shown before approving work. The paid plans are listed for reference. Paid signup and checkout are not available." },
-  { q: "What do I still need to do?", a: "You choose the buyer, talk to potential customers, review the suggestions and create or edit the final product. You check calculations and content, decide your price and arrange how to sell and deliver it. Empire AI does not do this work autonomously." },
-  { q: "Will Empire AI make the cupcake spreadsheet for me?", a: "The Cupcake Pricing Kit is an illustrative idea with a sample worksheet shown on this page. It is not a customer story or a promise of an automatically generated spreadsheet. You would need to create and test your own worksheet." },
-];
-
 const Index = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [activeStage, setActiveStage] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [progressText, setProgressText] = useState("Start with a question");
+  const [progressText, setProgressText] = useState("Your idea. Your business.");
   const [showFloatingBar, setShowFloatingBar] = useState(false);
   const handleCTA = () => navigate(user ? "/dashboard" : "/auth?next=/coach");
-
+  const scrollToPricing = () => document.getElementById("pricing-section")?.scrollIntoView({ behavior: "smooth" });
   useEffect(() => {
     const onScroll = () => {
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(docH > 0 ? Math.min((window.scrollY / docH) * 100, 100) : 0);
       setShowFloatingBar(window.scrollY > window.innerHeight * 0.85);
-      let label = "Start with a question";
-      for (const [id, text] of [
-        ["worked-example", "See the Cupcake Pricing Kit example"],
-        ["product-journey", "Plan your first useful product"],
-        ["pricing-section", "Review plans and signup availability"],
-        ["helpful-questions", "A few helpful answers"],
-        ["start-your-plan", "What do people ask you for help with?"],
-      ]) {
+      let label = "Your idea. Your business.";
+      for (const [id, text] of [["product-journey", "Explore your business ecosystem"], ["meet-atlas", "Meet your AI business partner"], ["worked-example", "Follow an illustrative business example"], ["business-hq", "One place to manage your next step"], ["pricing-section", "Review plans and signup availability"], ["helpful-questions", "Your questions, answered"], ["start-your-plan", "Your business starts with a conversation"]]) {
         if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 180) label = text;
       }
       setProgressText(label);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const scrollToPricing = () => document.getElementById("pricing-section")?.scrollIntoView({ behavior: "smooth" });
-
-  return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
-      <div className="fixed top-0 left-0 right-0 z-50 pointer-events-none" aria-hidden="true">
-        <div className="h-1 bg-secondary/30">
-          <div className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-150 ease-out" style={{ width: `${scrollProgress}%` }} />
+  const stage = ECOSYSTEM[activeStage];
+  return <div className="min-h-screen bg-background text-foreground">
+    <Navbar />
+    <div className="fixed top-0 inset-x-0 z-50 pointer-events-none" aria-hidden="true"><div className="h-1 bg-secondary/30"><div className="h-full bg-gradient-to-r from-primary to-accent" style={{ width: `${scrollProgress}%` }} /></div><p className="bg-background/90 border-b border-border/30 text-[10px] text-muted-foreground text-center py-0.5 truncate px-4">{progressText}</p></div>
+    <main>
+      <section className="relative overflow-hidden pt-36 md:pt-48 pb-14 md:pb-24 px-5">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true" style={{ background: "radial-gradient(ellipse at 80% 40%, hsl(var(--electric-purple) / .14), transparent 55%), radial-gradient(ellipse at 10% 10%, hsl(var(--primary) / .10), transparent 50%)" }} />
+        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1.05fr_1fr] items-center gap-12 lg:gap-10">
+          <div><p className="text-xs font-semibold tracking-[0.22em] uppercase text-primary mb-5 flex items-center gap-2"><Sparkles aria-hidden="true" className="w-4 h-4" /> Your next chapter starts here</p>
+            <h1 className="text-[2.65rem] sm:text-6xl lg:text-[4.35rem] font-semibold tracking-tight leading-[1.05] mb-6">Your Idea.<br />Your Business.<br /><span className="gradient-text">Your AI-Powered Empire.</span></h1>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg mb-7">Discover what to sell, develop your digital product and build your launch strategy — with Atlas, your AI business partner, guiding you every step of the way.</p>
+            <div className="flex flex-col sm:flex-row gap-3"><Button variant="hero" size="lg" onClick={handleCTA} className="dual-glow min-h-14 text-base px-6">Start Building My Empire <ArrowRight aria-hidden="true" className="w-4 h-4" /></Button><Button variant="outline" size="lg" asChild className="min-h-14"><a href="#product-journey">See How It Works</a></Button></div>
+            <p className="text-xs text-muted-foreground mt-5 flex items-center gap-2"><ShieldCheck aria-hidden="true" className="w-4 h-4 text-primary" /> Free signup. You stay in control of every decision.</p>
+          </div>
+          <figure className="relative min-w-0">
+            <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/15 to-accent/10 blur-2xl" aria-hidden="true" />
+            <div className="relative rounded-2xl border border-primary/30 bg-card shadow-2xl overflow-hidden"><div className="flex items-center justify-between px-4 py-3 bg-secondary/40 border-b border-border"><span className="text-xs flex items-center gap-2"><LayoutDashboard className="w-4 h-4 text-primary" aria-hidden="true" />Business HQ</span><span className="text-[10px] text-muted-foreground">Your business, connected</span></div><img src={hqPreview.url} alt="Real Business HQ interface with Atlas, suggested goals, a next-step card and the six business stages" className="w-full h-auto" width="768" height="782" fetchPriority="high" /></div>
+            <figcaption className="text-xs text-muted-foreground text-center mt-4">Actual interface · Empty-state preview with personal details removed</figcaption>
+          </figure>
         </div>
-        <div className="bg-background/80 backdrop-blur-sm border-b border-border/30">
-          <p className="text-[10px] text-muted-foreground text-center py-0.5 px-4 truncate">{progressText}</p>
+        <div className="max-w-6xl mx-auto mt-12 md:mt-20 border-y border-border/60 py-5 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-muted-foreground"><span className="flex items-center gap-2"><Bot className="w-4 h-4 text-primary" aria-hidden="true" />An AI partner to think with</span><span className="flex items-center gap-2"><Package className="w-4 h-4 text-primary" aria-hidden="true" />Tools to shape your product</span><span className="flex items-center gap-2"><LayoutDashboard className="w-4 h-4 text-primary" aria-hidden="true" />One workspace for the journey</span></div>
+      </section>
+
+      <section id="product-journey" aria-labelledby="ecosystem-heading" className="scroll-mt-36 px-5 py-14 md:py-24">
+        <div className="max-w-6xl mx-auto"><div id="ecosystem-heading"><SectionHeading eyebrow="The Empire AI ecosystem" title="A big vision. A clearer next step." text="Connect the pieces of a digital business without losing sight of what matters next. Select a stage to explore." /></div>
+          <div className="rounded-3xl border border-border bg-card/60 p-5 md:p-10">
+            <div className="flex flex-col items-center gap-3 text-center"><span className="p-4 rounded-2xl border border-primary/40 bg-primary/10 shadow-[0_0_40px_hsl(var(--primary)/.15)]"><Bot className="w-8 h-8 text-primary" aria-hidden="true" /></span><h3 className="text-2xl font-semibold">Atlas</h3><p className="text-sm text-muted-foreground">Your AI business partner</p></div>
+            <div className="h-8 w-px mx-auto bg-gradient-to-b from-primary to-accent" aria-hidden="true" />
+            <div className="border border-primary/30 rounded-2xl bg-primary/5 max-w-md mx-auto p-4 text-center"><p className="font-semibold flex items-center justify-center gap-2"><LayoutDashboard className="w-5 h-5 text-primary" aria-hidden="true" />Business HQ</p><p className="text-xs text-muted-foreground mt-1">Your decisions, conversations and saved work</p></div>
+            <div className="hidden md:block h-8 w-px mx-auto bg-primary/40" aria-hidden="true" /><div className="hidden md:block mx-auto w-5/6 h-px bg-gradient-to-r from-primary/30 via-accent/60 to-primary/30" aria-hidden="true" />
+            <div className="grid grid-cols-2 md:grid-cols-6 gap-3 mt-5 md:mt-0" role="group" aria-label="Business ecosystem stages">{ECOSYSTEM.map((s,i) => <div key={s.name}><div className="hidden md:block h-5 w-px bg-primary/40 mx-auto" aria-hidden="true" /><button aria-pressed={i === activeStage} aria-controls="ecosystem-detail" onClick={() => setActiveStage(i)} className={`w-full rounded-xl border p-4 flex flex-col items-center gap-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${i === activeStage ? "border-primary bg-primary/10" : "border-border bg-background/50 hover:border-primary/50"}`}><s.icon className="w-5 h-5 text-primary" aria-hidden="true" /><span className="font-medium text-sm">{s.name}</span></button></div>)}</div>
+            <div id="ecosystem-detail" role="region" aria-label={`${stage.name} stage details`} aria-live="polite" className="mt-6 p-5 md:p-6 rounded-xl bg-background/60 border border-border grid md:grid-cols-[1fr_2fr] gap-4"><div><Status>{stage.status}</Status><h3 className="font-semibold text-xl mt-3">{stage.output}</h3></div><p className="text-muted-foreground leading-relaxed text-sm md:text-base">{stage.text}</p></div>
+          </div>
+          <p className="text-sm text-muted-foreground text-center mt-5">Available tools support guided work. Automated publishing, paid execution and autonomous agents remain planned or locked.</p>
         </div>
-      </div>
+      </section>
 
-      <main>
-        <section className="relative overflow-hidden px-4 pt-36 pb-12 md:pt-44 md:pb-16">
-          <div className="absolute inset-0 aurora-bg" aria-hidden="true" />
-          <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-float" aria-hidden="true" />
-          <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-accent/15 rounded-full blur-3xl animate-float-delayed" aria-hidden="true" />
-          <div className="relative z-10 max-w-3xl mx-auto text-center">
-            <motion.p {...fadeIn} className="text-lg md:text-2xl font-black tracking-[0.25em] gradient-text glow-text mb-5">EMPIRE AI</motion.p>
-            <motion.h1 {...fadeIn} className="text-3xl md:text-5xl font-bold mb-5 leading-tight text-foreground">
-              Turn the advice you keep giving into your first digital product.
-            </motion.h1>
-            <motion.p {...fadeIn} className="text-base md:text-xl text-muted-foreground mb-7 max-w-2xl mx-auto leading-relaxed">
-              Bring a question people already ask you. Empire AI helps you choose who to help, outline what to make and put the offer into words.
-            </motion.p>
-            <motion.div {...fadeIn} className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Button variant="hero" size="xl" onClick={handleCTA} className="dual-glow w-full sm:w-auto whitespace-normal h-auto min-h-14 py-4">
-                Start my product plan <ArrowRight aria-hidden="true" className="w-5 h-5 shrink-0" />
-              </Button>
-              <Button variant="outline" size="xl" asChild className="w-full sm:w-auto">
-                <a href="#worked-example">See an example</a>
-              </Button>
-            </motion.div>
-            <p className="text-sm text-muted-foreground mt-4">Free signup available. You choose and review each step.</p>
-          </div>
-        </section>
+      <section className="px-5 py-14 md:py-24 bg-secondary/15"><div className="max-w-5xl mx-auto"><SectionHeading eyebrow="The transformation" title="From scattered ideas to a business taking shape." text="An illustrative journey, not a promise of business results." /><div className="grid md:grid-cols-2 gap-5"><div className="rounded-2xl border border-border bg-card/40 p-7 md:p-9"><p className="text-xs uppercase tracking-widest text-muted-foreground mb-5">Before · Overwhelmed beginner</p><h3 className="text-2xl font-semibold mb-6">“Where do I even start?”</h3><ul className="space-y-4 text-muted-foreground">{["Ideas spread across notes and tabs", "Unsure who the product should help", "A blank page and too many possibilities", "No clear order for the next step"].map(t=><li key={t} className="flex gap-3"><span aria-hidden="true" className="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-muted-foreground/50" />{t}</li>)}</ul></div><div className="rounded-2xl border border-primary/35 bg-gradient-to-br from-primary/10 to-accent/5 p-7 md:p-9"><p className="text-xs uppercase tracking-widest text-primary mb-5">After · Organized digital entrepreneur</p><h3 className="text-2xl font-semibold mb-6">“I know what I’m working on.”</h3><ul className="space-y-4">{["One buyer and one problem to investigate", "A saved blueprint you can come back to", "A product outline you can develop and review", "A launch strategy and a manageable next step"].map(t=><li key={t} className="flex gap-3"><Check aria-hidden="true" className="w-5 h-5 text-primary shrink-0" />{t}</li>)}</ul></div></div></div></section>
 
-        <section id="worked-example" aria-labelledby="example-heading" tabIndex={-1} className="scroll-mt-36 px-4 py-10 md:py-16 bg-secondary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-          <div className="max-w-4xl mx-auto">
-            <motion.div {...fadeIn} className="text-center mb-7">
-              <p className="text-sm font-semibold text-primary mb-3">Illustrative example · Not a customer story</p>
-              <h2 id="example-heading" className="text-2xl md:text-4xl font-bold mb-3">What could you build from one question?</h2>
-              <p className="text-muted-foreground leading-relaxed">A home baker keeps hearing the same question.</p>
-            </motion.div>
-            <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-5 items-start">
-              <div className="glass-card rounded-2xl p-5 md:p-7">
-                <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">The question</p>
-                <p className="text-2xl font-semibold leading-snug mb-6">“What should I charge for a dozen cupcakes?”</p>
-                <div className="border-t border-border/60 pt-5">
-                  <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">The product idea</p>
-                  <h3 className="text-xl font-bold mb-3">Cupcake Pricing Kit</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">A small worksheet to count the cost of one batch, with a short guide to using it.</p>
-                </div>
-              </div>
-              <figure className="rounded-2xl border border-primary/30 bg-card shadow-xl overflow-hidden" aria-labelledby="worksheet-caption">
-                <figcaption id="worksheet-caption" className="p-5 md:px-7 border-b border-border/60">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">Sample worksheet preview</p>
-                  <p className="text-xl font-bold">Cupcake Pricing Kit</p>
-                  <p className="text-sm text-muted-foreground mt-1">One batch · 12 cupcakes · Example amounts in USD</p>
-                </figcaption>
-                <div className="p-5 md:p-7">
-                  <table className="w-full text-sm md:text-base" aria-label="Example cost for a batch of twelve cupcakes">
-                    <thead><tr className="text-muted-foreground border-b border-border"><th scope="col" className="text-left pb-3 font-medium">Cost item</th><th scope="col" className="text-right pb-3 font-medium">Amount</th></tr></thead>
-                    <tbody>
-                      <tr className="border-b border-border/50"><th scope="row" className="text-left py-3 font-normal">Ingredients</th><td className="text-right py-3 tabular-nums">$9</td></tr>
-                      <tr className="border-b border-border/50"><th scope="row" className="text-left py-3 font-normal">Packaging</th><td className="text-right py-3 tabular-nums">$3</td></tr>
-                      <tr className="border-b border-border/50"><th scope="row" className="text-left py-3 font-normal">Your time <span className="block text-xs text-muted-foreground mt-1">1 hour at $18</span></th><td className="text-right py-3 tabular-nums">$18</td></tr>
-                      <tr><th scope="row" className="text-left pt-4 font-bold">Batch cost</th><td className="text-right pt-4 font-bold tabular-nums">$30</td></tr>
-                    </tbody>
-                  </table>
-                  <div className="rounded-xl border border-primary/25 bg-primary/5 p-4 mt-5">
-                    <p className="text-sm text-muted-foreground mb-1">$30 ÷ 12 cupcakes</p>
-                    <p className="text-2xl font-bold text-foreground">$2.50 per cupcake</p>
-                    <p className="text-sm text-muted-foreground mt-2">Before overhead and profit. This is a cost estimate, not a selling price.</p>
-                  </div>
-                </div>
-              </figure>
-            </div>
-            <div className="max-w-3xl mx-auto mt-7 text-center">
-              <p className="text-sm font-semibold text-primary mb-2">The one-sentence offer</p>
-              <p className="text-lg md:text-xl font-medium leading-relaxed">“I help home bakers price a dozen cupcakes with a worksheet that counts ingredients, packaging and their time.”</p>
-              <p className="text-sm text-muted-foreground leading-relaxed mt-4">This is an example idea and an HTML preview, not an automatically generated spreadsheet. You would create and test the actual worksheet.</p>
-              <p className="font-semibold text-foreground mt-6">Think of the last question someone asked you twice.</p>
-            </div>
-          </div>
-        </section>
+      <section id="meet-atlas" className="scroll-mt-36 px-5 py-14 md:py-24"><div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center"><div><p className="text-xs font-semibold uppercase tracking-[.22em] text-primary mb-4">Meet Atlas</p><h2 className="text-3xl md:text-5xl font-semibold tracking-tight leading-tight">A partner for the idea you haven’t figured out yet.</h2><p className="text-muted-foreground text-lg leading-relaxed mt-5 mb-6">Bring your ambition, your experience or just a question. Atlas helps you think through who to help, what to create and which decision comes next.</p><Status>Conversation and planning available now</Status><p className="text-sm text-muted-foreground mt-5 leading-relaxed">Atlas uses your saved business context. You review suggestions and control generation, approvals and spending.</p></div><div className="rounded-2xl border border-primary/25 bg-card overflow-hidden"><div className="p-5 border-b border-border flex items-center gap-3"><div className="p-2 rounded-xl bg-primary/10"><Bot className="text-primary w-5 h-5" aria-hidden="true" /></div><div><p className="font-semibold">Atlas</p><p className="text-xs text-muted-foreground">Illustrative conversation · Not a live chat</p></div></div><div className="p-5 md:p-7 space-y-5"><div className="ml-8 bg-secondary rounded-xl p-4"><p className="text-xs text-muted-foreground mb-2">You</p><p>I love baking, but I don’t know what digital product I could make.</p></div><div className="mr-4 border border-primary/20 bg-primary/5 rounded-xl p-4"><p className="text-xs text-primary mb-2">Atlas · Illustrative reply</p><p className="leading-relaxed">What do other home bakers ask you about most? We could explore a small pricing kit, choose one buyer and outline the first useful worksheet.</p></div><div className="border-t border-border pt-4 flex items-center gap-2 text-sm text-muted-foreground"><ShieldCheck aria-hidden="true" className="w-4 h-4 text-primary" />Your experience. Your choices. A clearer direction.</div></div></div></div></section>
 
-        <section id="product-journey" className="scroll-mt-36 py-12 md:py-16 px-4" aria-labelledby="journey-heading">
-          <div className="max-w-4xl mx-auto">
-            <motion.div {...fadeIn} className="text-center mb-8">
-              <h2 id="journey-heading" className="text-2xl md:text-4xl font-bold mb-3">Give that question a useful product plan.</h2>
-              <p className="text-muted-foreground">Available now with Atlas, your saved blueprint and Business HQ.</p>
-            </motion.div>
-            <ol className="grid md:grid-cols-2 gap-4">
-              {JOURNEY.map((step, i) => (
-                <li key={step.title} className="rounded-2xl glass-card p-5 md:p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="rounded-lg bg-primary/10 p-2"><step.icon aria-hidden="true" className="h-5 w-5 text-primary" /></span>
-                    <span className="text-sm font-semibold text-primary">Step {i + 1}</span>
-                  </div>
-                  <h3 className="text-lg font-bold mb-2">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{step.text}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 text-sm text-muted-foreground leading-relaxed text-center max-w-2xl mx-auto">
-              The readiness report checks saved choices. It cannot prove demand, verify your advice or judge the quality of a finished product. You still talk to buyers and review what you make.
-            </p>
-          </div>
-        </section>
+      <section className="px-5 py-14 md:py-24 bg-secondary/15"><div className="max-w-6xl mx-auto"><SectionHeading eyebrow="Meet your AI business team" title="Specialist tools. One shared direction." text="Five connected areas help you develop the business you choose. These are guided tools, not autonomous employees." /><div className="grid md:grid-cols-6 gap-4">{TEAM.map((t,i)=><article key={t.name} className={`rounded-2xl border border-border bg-card/60 p-6 md:p-7 ${i<3 ? "md:col-span-2" : "md:col-span-3"}`}><div className="flex justify-between items-start mb-7"><span className="p-3 rounded-xl bg-primary/10 border border-primary/20"><t.icon aria-hidden="true" className="w-6 h-6 text-primary" /></span><span className="text-xs text-muted-foreground">Available tools</span></div><h3 className="text-xl font-semibold mb-3">{t.name}</h3><p className="text-sm text-muted-foreground leading-relaxed mb-5">{t.detail}</p><p className="text-sm font-medium border-t border-border pt-4">{t.result}</p></article>)}</div><p className="text-xs text-muted-foreground mt-5 text-center">Tool access and generation depend on your account and available credits. Profit scenarios are simulations, not earnings forecasts.</p></div></section>
 
-        <section id="pricing-section" className="scroll-mt-36 py-12 md:py-16 px-4 bg-secondary/20" aria-labelledby="plans-heading">
-          <div className="max-w-6xl mx-auto">
-            <motion.div {...fadeIn} className="text-center mb-8">
-              <h2 id="plans-heading" className="text-2xl md:text-4xl font-bold mb-4">Start with free signup.</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">Explore your first idea with Discover. Paid plans are shown for reference and cannot be purchased yet. Each button opens free signup or your existing dashboard.</p>
-            </motion.div>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-              {PLANS.map((plan) => (
-                <Card key={plan.name} className={`h-full ${plan.recommended ? "border-2 border-primary/50 bg-primary/5" : "border-border/50"}`}>
-                  <CardContent className="p-5 flex flex-col h-full">
-                    <h3 className="text-sm font-bold uppercase tracking-widest text-primary mb-3">{plan.name}</h3>
-                    <p className="mb-3"><span className="text-4xl font-black">{plan.price}</span><span className="text-sm text-muted-foreground">/month</span></p>
-                    <p className="text-xs font-semibold text-primary mb-4">{plan.availability}</p>
-                    <p className="text-sm text-muted-foreground mb-4">{plan.tagline}</p>
-                    <ul className="space-y-3 flex-1 mb-6">
-                      {plan.items.map((item) => <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground"><Check aria-hidden="true" className="w-4 h-4 text-primary shrink-0 mt-0.5" /><span>{item}</span></li>)}
-                    </ul>
-                    <Button variant={plan.name === "Discover" ? "hero" : "outline"} className="w-full" onClick={handleCTA}>{plan.cta}</Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-            <p className="text-xs text-muted-foreground text-center mt-6">All prices are in USD. Paid plan amounts are for reference, not an active checkout offer.</p>
-          </div>
-        </section>
+      <section className="px-5 py-14 md:py-24"><div className="max-w-6xl mx-auto"><SectionHeading eyebrow="What could you create?" title="Your knowledge can take more than one shape." text="Explore a focused product that helps someone do something useful. These are possibilities, not automatically completed businesses." /><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{PRODUCTS.map(p=><article key={p.name} className="rounded-2xl border border-border overflow-hidden bg-card/50"><div className="h-36 relative flex items-center justify-center bg-gradient-to-br from-primary/10 via-secondary/40 to-accent/10"><span className="absolute top-4 left-5 text-xs text-muted-foreground font-mono">{p.code} / PRODUCT POSSIBILITIES</span><div className="p-5 rounded-2xl border border-primary/25 bg-background/60 shadow-lg -rotate-6"><p.icon aria-hidden="true" className="w-10 h-10 text-primary" /></div></div><div className="p-6"><h3 className="text-xl font-semibold mb-2">{p.name}</h3><p className="text-sm text-muted-foreground leading-relaxed mb-4">{p.idea}</p><p className="text-xs text-primary">{p.label}</p></div></article>)}</div></div></section>
 
-        <section id="helpful-questions" className="scroll-mt-36 py-12 md:py-16 px-4" aria-labelledby="faq-heading">
-          <div className="max-w-3xl mx-auto">
-            <h2 id="faq-heading" className="text-2xl md:text-4xl font-bold text-center mb-8">A few helpful answers</h2>
-            <div className="space-y-3">{FAQS.map((f) => <FAQItem key={f.q} q={f.q} a={f.a} />)}</div>
-          </div>
-        </section>
+      <section id="worked-example" tabIndex={-1} aria-labelledby="example-heading" className="scroll-mt-36 px-5 py-14 md:py-24 bg-secondary/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><div className="max-w-6xl mx-auto"><div id="example-heading"><SectionHeading eyebrow="One idea, connected" title="Follow the Cupcake Pricing Kit journey." text="An illustrative end-to-end business example. Not a customer story, generated deliverable or proven opportunity." /></div><div className="grid lg:grid-cols-[1fr_1.1fr] gap-8"><ol className="space-y-5">{[
+        ["The starting idea", "A home baker hears “What should I charge for a dozen cupcakes?”"],
+        ["A structured blueprint", "Choose home bakers as the buyer and batch-cost calculation as the problem. Outline a small worksheet and a short guide."],
+        ["A readiness check", "Create and approve Business HQ’s zero-credit Blueprint Readiness Report. Fill in missing saved decisions. The report cannot prove demand."],
+        ["A product to create and test", "Develop the Cupcake Pricing Kit and check the calculations. Ask potential buyers whether it helps."],
+        ["A launch strategy to prepare", "Draft an offer, a sales page and an introduction email. Decide how to publish, take payment and deliver the kit yourself."],
+      ].map(([title,text],i)=><li key={title} className="flex gap-4"><span className="w-9 h-9 shrink-0 rounded-full border border-primary/25 bg-primary/5 text-primary flex items-center justify-center text-sm">{i+1}</span><div><h3 className="font-semibold mb-1">{title}</h3><p className="text-sm text-muted-foreground leading-relaxed">{text}</p></div></li>)}</ol><figure className="rounded-2xl border border-primary/30 bg-card overflow-hidden"><figcaption className="p-6 border-b border-border"><p className="text-xs tracking-widest uppercase text-primary mb-2">Sample worksheet preview</p><p className="text-2xl font-semibold">Cupcake Pricing Kit</p><p className="text-sm text-muted-foreground mt-2">One batch · 12 cupcakes · Example amounts in USD</p></figcaption><div className="p-6"><table className="w-full text-sm" aria-label="Example cost for a batch of twelve cupcakes"><thead><tr className="border-b border-border text-muted-foreground"><th scope="col" className="text-left pb-3 font-normal">Cost item</th><th scope="col" className="text-right pb-3 font-normal">Amount</th></tr></thead><tbody>{[["Ingredients", "$9"], ["Packaging", "$3"], ["1 hour of work at $18", "$18"]].map(([label,value])=><tr key={label} className="border-b border-border/50"><th scope="row" className="py-3 text-left font-normal">{label}</th><td className="text-right tabular-nums">{value}</td></tr>)}<tr><th scope="row" className="pt-4 text-left">Batch cost</th><td className="pt-4 text-right font-bold">$30</td></tr></tbody></table><div className="bg-primary/5 border border-primary/20 rounded-xl p-5 mt-5"><p className="text-xs text-muted-foreground mb-2">$30 ÷ 12 cupcakes</p><p className="text-2xl font-semibold">$2.50 per cupcake</p><p className="text-xs text-muted-foreground leading-relaxed mt-2">Before overhead and profit. A cost estimate, not a selling price.</p></div><p className="text-xs text-muted-foreground mt-4 leading-relaxed">HTML illustration only. You would create and test the actual worksheet. This is not an automatic spreadsheet promise.</p></div></figure></div><div className="mt-10 max-w-3xl mx-auto text-center"><p className="text-xs uppercase tracking-widest text-primary mb-3">The one-sentence offer</p><p className="text-xl leading-relaxed">“I help home bakers price a dozen cupcakes with a worksheet that counts ingredients, packaging and their time.”</p></div></div></section>
 
-        <section id="start-your-plan" className="scroll-mt-36 py-12 md:py-20 px-4 bg-secondary/20" aria-labelledby="start-heading">
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 id="start-heading" className="text-2xl md:text-4xl font-bold mb-4">What do people already ask you for help with?</h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">Bring that question to Atlas and start deciding who your first product could help.</p>
-            <Button variant="hero" size="xl" onClick={handleCTA} className="dual-glow w-full sm:w-auto whitespace-normal h-auto min-h-14 py-4">Start my product plan <ArrowRight aria-hidden="true" className="w-5 h-5 shrink-0" /></Button>
-            <p className="text-sm text-muted-foreground mt-4">Start with free signup. No paid checkout.</p>
-          </div>
-        </section>
-      </main>
+      <section id="business-hq" className="scroll-mt-36 px-5 py-14 md:py-24"><div className="max-w-6xl mx-auto"><SectionHeading eyebrow="Meet Business HQ" title="A home for the business you’re building." text="Keep your vision connected to your saved decisions, conversations and next steps. Come back knowing where you left off." /><figure className="max-w-4xl mx-auto rounded-2xl border border-primary/25 bg-card overflow-hidden shadow-[0_0_70px_hsl(var(--primary)/.08)]"><img src={atlasPreview.url} alt="Actual Atlas panel in Business HQ with suggested starting goals and the Start conversation button" loading="lazy" width="984" height="540" className="w-full h-auto" /><figcaption className="text-xs text-muted-foreground text-center border-t border-border p-4">Real Atlas and Business HQ interface · Empty-state capture with personal details removed</figcaption></figure><div className="grid md:grid-cols-3 gap-6 mt-10">{[["Keep the context", "Save a business blueprint and discuss your next move with Atlas."], ["Review the missing decisions", "Use the zero-credit readiness assignment to check your saved choices."], ["Stay in control", "Review approvals, saved work, credits and spending controls."]].map(([title,text])=><div key={title} className="border-l border-primary/35 pl-5"><h3 className="font-semibold mb-2">{title}</h3><p className="text-sm text-muted-foreground leading-relaxed">{text}</p></div>)}</div></div></section>
 
-      <footer className="py-8 px-4 pb-28 border-t border-border">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <span className="font-bold flex items-center gap-2"><Zap aria-hidden="true" className="w-5 h-5 text-primary" />Empire AI</span>
-          <div className="flex items-center gap-6 text-sm text-muted-foreground">
-            <button onClick={() => navigate("/coach")} className="hover:text-foreground transition-colors">Atlas</button>
-            <button onClick={() => navigate("/dashboard")} className="hover:text-foreground transition-colors">Dashboard</button>
-            <button onClick={scrollToPricing} className="hover:text-foreground transition-colors">Pricing</button>
-          </div>
-          <p className="text-sm text-muted-foreground">© 2026 Empire AI</p>
-        </div>
-      </footer>
-      {showFloatingBar && (
-        <motion.div initial={{ y: 100, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="fixed bottom-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-t border-primary/20 shadow-[0_-4px_30px_hsl(var(--primary)/0.15)]">
-          <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-            <div className="hidden sm:block"><p className="text-sm font-bold">Empire AI</p><p className="text-xs text-muted-foreground">Start with the advice people ask you for.</p></div>
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-center sm:justify-end">
-              <Button variant="outline" size="sm" onClick={scrollToPricing}>See plans</Button>
-              <Button variant="hero" size="sm" onClick={handleCTA} className="dual-glow flex-1 sm:flex-none min-h-11">Start my product plan</Button>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </div>
-  );
+      <section className="px-5 py-14 md:py-24 bg-secondary/15"><div className="max-w-5xl mx-auto"><SectionHeading eyebrow="Built for your next chapter" title="You don’t need an empire to begin." text="You need a direction you’re willing to explore and the curiosity to learn from the people you want to help." /><div className="grid sm:grid-cols-2 gap-4">{[["The first-time creator", "You have knowledge to share, but need help turning it into a focused product."], ["The aspiring entrepreneur", "You want to explore a digital business and understand the decisions involved."], ["The freelancer or educator", "You keep answering the same questions and want to package your experience."], ["The multi-idea builder", "You want your product plans, messaging and next steps in one workspace."]].map(([title,text])=><div key={title} className="p-6 rounded-xl border border-border bg-card/40"><Users className="w-5 h-5 text-primary mb-4" aria-hidden="true" /><h3 className="text-lg font-semibold mb-2">{title}</h3><p className="text-sm text-muted-foreground leading-relaxed">{text}</p></div>)}</div></div></section>
+
+      <section id="pricing-section" aria-labelledby="plans-heading" className="scroll-mt-36 px-5 py-14 md:py-24"><div className="max-w-6xl mx-auto"><div id="plans-heading"><SectionHeading eyebrow="Choose your starting point" title="Start exploring for free." text="Discover is open for free signup. Paid plans are shown for reference and cannot be purchased yet. Every button opens free signup or your existing dashboard." /></div><div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">{PLANS.map(plan=><Card key={plan.name} className={`h-full rounded-2xl ${plan.name === "Discover" ? "border-primary/50 bg-primary/5" : "border-border bg-card/50"}`}><CardContent className="p-6 flex flex-col h-full"><h3 className="font-semibold text-xl mb-5">{plan.name}</h3><p className="mb-5"><span className="text-5xl font-semibold tracking-tight">{plan.price}</span><span className="text-sm text-muted-foreground">/month</span></p><p className="text-xs font-medium text-primary mb-5">{plan.availability}</p><p className="text-sm text-muted-foreground mb-5">{plan.tagline}</p><ul className="space-y-3 flex-1 mb-7">{plan.items.map(item=><li key={item} className="flex gap-2 text-sm text-muted-foreground leading-relaxed"><Check aria-hidden="true" className="w-4 h-4 text-primary shrink-0 mt-1" /><span>{item}</span></li>)}</ul><Button variant={plan.name === "Discover" ? "hero" : "outline"} className="w-full min-h-12" onClick={handleCTA}>{plan.cta}</Button></CardContent></Card>)}</div><p className="text-xs text-muted-foreground mt-6 text-center">All prices in USD. Paid plan amounts are references, not an active checkout offer.</p></div></section>
+
+      <section id="helpful-questions" className="scroll-mt-36 px-5 py-14 md:py-24 bg-secondary/15"><div className="max-w-3xl mx-auto"><SectionHeading eyebrow="A little clarity" title="Your questions, answered." /><div>{FAQS.map(f=><FAQItem key={f.q} {...f} />)}</div></div></section>
+
+      <section id="start-your-plan" className="relative scroll-mt-36 px-5 py-20 md:py-28 overflow-hidden"><div className="absolute inset-0 pointer-events-none" aria-hidden="true" style={{ background: "radial-gradient(ellipse at 50% 100%, hsl(var(--electric-purple) / .17), transparent 65%)" }} /><div className="relative max-w-3xl mx-auto text-center"><p className="text-xs uppercase tracking-[.22em] text-primary mb-5">Your next chapter</p><h2 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.1] mb-6">Your Business Starts<br />With a <span className="gradient-text">Conversation.</span></h2><p className="text-muted-foreground md:text-lg leading-relaxed max-w-xl mx-auto mb-8">You don’t have to figure out every detail today. Bring an idea to Atlas and take the first step toward a business you choose to build.</p><Button variant="hero" size="xl" className="dual-glow min-h-14 w-full sm:w-auto text-base" onClick={handleCTA}>Start Building My Empire <ArrowRight aria-hidden="true" className="w-5 h-5 shrink-0" /></Button><p className="text-xs text-muted-foreground mt-5">Free signup available. No paid checkout. No promises of earnings.</p></div></section>
+    </main>
+    <footer className="px-5 py-8 pb-28 border-t border-border"><div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5"><span className="font-semibold flex items-center gap-2"><Zap className="w-5 h-5 text-primary" aria-hidden="true" />Empire AI</span><div className="flex gap-6 text-sm text-muted-foreground"><button onClick={()=>navigate("/coach")} className="hover:text-foreground">Atlas</button><button onClick={()=>navigate("/dashboard")} className="hover:text-foreground">Dashboard</button><button onClick={scrollToPricing} className="hover:text-foreground">Pricing</button></div><p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Empire AI</p></div></footer>
+    {showFloatingBar && <div className="fixed bottom-0 inset-x-0 z-50 bg-background/95 backdrop-blur-xl border-t border-primary/25"><div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4"><p className="hidden sm:block text-sm font-medium">Your business starts with a conversation.</p><div className="flex items-center gap-2 w-full sm:w-auto"><Button variant="outline" size="sm" onClick={scrollToPricing}>See plans</Button><Button variant="hero" size="sm" onClick={handleCTA} className="flex-1 sm:flex-none min-h-11">Start Building My Empire</Button></div></div></div>}
+  </div>;
 };
-
 export default Index;
