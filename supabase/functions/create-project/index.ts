@@ -1,4 +1,4 @@
-// Create a business project + its default Nova conversation.
+// Create a business project + its default Atlas conversation.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod";
 

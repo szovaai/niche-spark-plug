@@ -98,7 +98,7 @@ Deno.serve(async (req) => {
 
       const notes = metrics.map((m) => m.notes).filter(Boolean).join(" | ");
 
-      const prompt = `You are Nova running a post-launch retro. Be honest, specific, no hype.
+      const prompt = `You are Atlas running a post-launch retro. Be honest, specific, no hype.
 
 Project: ${proj.project_name}
 Product: ${bp?.product_concept ?? "unspecified"}
@@ -153,7 +153,7 @@ If a metric is 0, don't pretend it's fine. Recommend the specific fix.`;
             user_id: userId,
             mission_id: "m11",
             task_key: "retro_session",
-            label: "Run a retro with Nova",
+            label: "Run a retro with Atlas",
             status: "done",
             approved_at: new Date().toISOString(),
           },

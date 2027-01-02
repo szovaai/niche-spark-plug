@@ -55,7 +55,7 @@ Deno.serve(async (req) => {
       if (!key) throw new Error("missing_lovable_api_key");
       const gateway = createNovaGateway(key, getLovableAiGatewayRunId(req));
 
-      const prompt = `You are Nova's product writer. Write a single section of the "${bp?.product_concept ?? "product"}" for ${bp?.target_audience ?? "the audience"}.
+      const prompt = `You are Atlas's product writer. Write a single section of the "${bp?.product_concept ?? "product"}" for ${bp?.target_audience ?? "the audience"}.
 
 Module: ${module_title ?? "N/A"}
 Section: ${section_title}

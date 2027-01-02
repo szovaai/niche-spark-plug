@@ -72,7 +72,7 @@ Deno.serve(async (req) => {
       if (!key) throw new Error("missing_lovable_api_key");
       const gateway = createNovaGateway(key, getLovableAiGatewayRunId(req));
 
-      const prompt = `You are Nova's product builder. Design a focused outline for the founder's chosen product. It must feel practical — no fluff.
+      const prompt = `You are Atlas's product builder. Design a focused outline for the founder's chosen product. It must feel practical — no fluff.
 
 Product concept: ${bp.product_concept}
 Promise: ${bp.product_promise ?? "unspecified"}

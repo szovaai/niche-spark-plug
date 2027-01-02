@@ -92,7 +92,7 @@ Deno.serve(async (req) => {
       if (!lovableKey) throw new Error("missing_lovable_api_key");
       const gateway = createNovaGateway(lovableKey, getLovableAiGatewayRunId(req));
 
-      const prompt = `You are Nova's opportunity researcher. Return 4 niche opportunities tailored to this founder for a small digital product they can launch solo.
+      const prompt = `You are Atlas's opportunity researcher. Return 4 niche opportunities tailored to this founder for a small digital product they can launch solo.
 
 FOUNDER CONTEXT:
 ${profileText}

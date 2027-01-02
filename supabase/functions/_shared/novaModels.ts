@@ -1,4 +1,4 @@
-// Central, configurable Nova model routing.
+// Central, configurable Atlas model routing.
 // Overridable via env vars so we can swap models without editing every function.
 
 const env = (k: string, fallback: string) => Deno.env.get(k) ?? fallback;

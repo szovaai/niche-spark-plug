@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
       if (!lovableKey) throw new Error("missing_lovable_api_key");
       const gateway = createNovaGateway(lovableKey, getLovableAiGatewayRunId(req));
 
-      const prompt = `You are Nova's product architect. Draft 3 distinct FIRST product concepts a solo founder could launch quickly.
+      const prompt = `You are Atlas's product architect. Draft 3 distinct FIRST product concepts a solo founder could launch quickly.
 
 Niche: ${bp.niche}
 Audience: ${bp.target_audience}

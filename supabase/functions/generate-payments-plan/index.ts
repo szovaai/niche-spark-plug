@@ -1,7 +1,7 @@
 import { structuredJSONPrompt } from "../_shared/structuredPrompt.ts";
 import { creditTasksForUser } from "../_shared/creditTasks.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-// M7 — Nova recommends a funnel + payments stack and a setup checklist.
+// M7 — Atlas recommends a funnel + payments stack and a setup checklist.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { generateText, Output } from "npm:ai";
 import { z } from "npm:zod";
@@ -86,7 +86,7 @@ Deno.serve(async (req) => {
       if (!key) throw new Error("missing_lovable_api_key");
       const gateway = createNovaGateway(key, getLovableAiGatewayRunId(req));
 
-      const prompt = `You are Nova's launch strategist. Recommend the right funnel + payments stack for this solo founder.
+      const prompt = `You are Atlas's launch strategist. Recommend the right funnel + payments stack for this solo founder.
 
 Product: ${bp.product_concept}
 Promise: ${bp.product_promise ?? "unspecified"}

@@ -2,7 +2,7 @@ import { resolveSalesContext, SALES_TRUTH_RULES } from "../_shared/salesContext.
 import { structuredJSONPrompt } from "../_shared/structuredPrompt.ts";
 import { creditTasksForUser } from "../_shared/creditTasks.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-// M9 — Nova drafts a 30-day multi-channel content plan repurposed from the offer + emails.
+// M9 — Atlas drafts a 30-day multi-channel content plan repurposed from the offer + emails.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { generateText, Output } from "npm:ai";
 import { z } from "npm:zod";
@@ -102,7 +102,7 @@ Deno.serve(async (req) => {
       if (!key) throw new Error("missing_lovable_api_key");
       const gateway = createNovaGateway(key, getLovableAiGatewayRunId(req));
 
-      const prompt = `You are Nova's content strategist. Build a realistic 30-day content plan for a solo founder.
+      const prompt = `You are Atlas's content strategist. Build a realistic 30-day content plan for a solo founder.
 
 Project: ${proj.project_name}
 Product: ${bp.product_concept}

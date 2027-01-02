@@ -19,6 +19,19 @@ import { toast } from "sonner";
 import { DEPARTMENTS } from "@/lib/departments";
 import { CreditsBadge } from "@/components/nova/CreditsBadge";
 import { BusinessTeam } from "@/components/nova/BusinessTeam";
+import { AskNovaFloat } from "@/components/nova/AskNovaFloat";
+import { INTEGRATIONS, STATUS_LABEL } from "@/lib/integrations";
+
+const ATLAS_PROMPTS = [
+  "Find my next business opportunity.",
+  "Research a profitable niche.",
+  "Validate my product idea.",
+  "Build my digital product.",
+  "Create my sales funnel.",
+  "Prepare my business for launch.",
+  "Review my business performance.",
+];
+const askAtlas = (draft: string) => window.dispatchEvent(new CustomEvent("atlas:open", { detail: { draft } }));
 
 // New tables may not be in generated types yet.
 const db = supabase as any;
@@ -113,6 +126,24 @@ export default function BusinessHQ() {
               : `Hi ${firstName} — let's find the right business for you. I'll guide every step.`}
           </p>
           <div className="max-w-xs pt-1"><CreditsBadge /></div>
+        </section>
+
+        {/* Atlas command center */}
+        <section className="grid lg:grid-cols-5 gap-4" data-testid="atlas-command-center">
+          <div className="lg:col-span-3">
+            <AskNovaFloat embedded projectId={project?.id ?? null} projectName={project?.project_name} />
+          </div>
+          <div className="lg:col-span-2 space-y-3">
+            <div>
+              <p className="text-xs uppercase tracking-wider text-primary mb-1">Tell Atlas what you want</p>
+              <p className="text-sm text-muted-foreground">Pick a starting point or type your own. Atlas plans with you from your saved business details; generation, publishing and payments still wait for your go-ahead.</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {ATLAS_PROMPTS.map((p) => (
+                <Button key={p} variant="outline" size="sm" className="h-auto whitespace-normal text-left py-2" onClick={() => askAtlas(p)}>{p}</Button>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* Departments */}
@@ -225,6 +256,22 @@ export default function BusinessHQ() {
         </div>
 
         <BusinessTeam projectId={project?.id} />
+
+        {/* Integration status */}
+        <Card data-testid="integration-status">
+          <CardHeader className="pb-2 flex-row items-center justify-between">
+            <CardTitle className="text-base">Integration status</CardTitle>
+            <Button size="sm" variant="ghost" asChild><Link to="/agents">AI Agents</Link></Button>
+          </CardHeader>
+          <CardContent className="grid sm:grid-cols-2 gap-2 text-sm">
+            {INTEGRATIONS.map((i) => (
+              <div key={i.id} className="flex items-center justify-between gap-3 rounded-md border p-3">
+                <div className="min-w-0"><p className="font-medium truncate">{i.name}</p><p className="text-xs text-muted-foreground truncate">{i.purpose}</p></div>
+                <Badge variant={i.status === "connected" ? "default" : "secondary"} className="shrink-0">{STATUS_LABEL[i.status]}</Badge>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
 
         {/* Health */}
         <Card>

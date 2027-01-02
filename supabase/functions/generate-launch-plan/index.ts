@@ -1,7 +1,7 @@
 import { structuredJSONPrompt } from "../_shared/structuredPrompt.ts";
 import { creditTasksForUser } from "../_shared/creditTasks.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-// M10 — Nova generates a go/no-go launch plan: pre-launch, launch day, and week-1.
+// M10 — Atlas generates a go/no-go launch plan: pre-launch, launch day, and week-1.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { generateText, Output } from "npm:ai";
 import { z } from "npm:zod";
@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
       if (!key) throw new Error("missing_lovable_api_key");
       const gateway = createNovaGateway(key, getLovableAiGatewayRunId(req));
 
-      const prompt = `You are Nova's launch director. Build a realistic solo-founder launch plan.
+      const prompt = `You are Atlas's launch director. Build a realistic solo-founder launch plan.
 
 Project: ${proj.project_name}
 Product: ${bp.product_concept}

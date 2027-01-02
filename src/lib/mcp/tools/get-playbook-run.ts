@@ -8,7 +8,7 @@ import { loadPlaybookState } from "./get-playbook";
 export default defineTool({
   name: "get_playbook_run",
   title: "Get playbook run",
-  description: "Read the business's current playbook run: its mode, whether it is active, paused or cancelled, its credit ceiling and spend, and the one thing it is waiting on. Stop and tell the owner when the run is paused, needs an approval or has reached its ceiling. Agents cannot start, change or approve a run.",
+  description: "Read the business's current playbook run: its mode, whether it is active, paused or cancelled, its credit ceiling and spend, and the one thing it is waiting on. Runs are planning records only: automatic execution and automatic spending are locked, and an approval does not start any work. Stop and tell the owner when the run is paused, needs an approval, is locked or uses an older playbook version. Agents cannot start, change or approve a run.",
   inputSchema: { project_id: z.string().uuid().describe("Business id from list_business_projects.") },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ project_id }, ctx) =>
@@ -17,7 +17,7 @@ export default defineTool({
       const business = { id: project.id, name: project.project_name };
       const { data: run, error } = await supabase
         .from("playbook_runs")
-        .select("id, mode, status, credit_ceiling, playbook_id, playbook_version, created_at")
+        .select("id, mode, status, credit_ceiling, playbook_id, playbook_version, created_at, ended_at")
         .eq("project_id", project_id)
         .order("created_at", { ascending: false })
         .limit(1)
@@ -45,6 +45,7 @@ export default defineTool({
           step: "step" in action ? describeStep(action.step, state[action.step.id]) : null,
         },
         agent_can_execute: false,
+        automatic_execution: "locked",
       });
     }),
 });

@@ -1,4 +1,4 @@
-// Lovable AI Gateway helper for Nova edge functions.
+// Lovable AI Gateway helper for Atlas edge functions.
 // Follows the ai-sdk-lovable-gateway pattern.
 import { createOpenAICompatible } from "npm:@ai-sdk/openai-compatible";
 

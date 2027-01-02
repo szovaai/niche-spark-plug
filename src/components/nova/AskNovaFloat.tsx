@@ -16,7 +16,7 @@ export function AskNovaFloat({ embedded = false, projectId: selectedProject, pro
   const projectId = selectedProject !== undefined ? selectedProject : routeProject ?? active.data?.id ?? null;
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<string>();
-  const [voiceOut, setVoiceOut] = useState(false);
+  const [voiceOut, setVoiceOut] = useState(!embedded);
   const [recording, setRecording] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
   const [pendingInput, setPendingInput] = useState<string | undefined>();

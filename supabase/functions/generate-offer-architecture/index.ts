@@ -79,7 +79,7 @@ Deno.serve(async (req) => {
       if (!key) throw new Error("missing_lovable_api_key");
       const gateway = createNovaGateway(key, getLovableAiGatewayRunId(req));
 
-      const prompt = `You are Nova's offer architect. Design a commercial offer for a solo founder — real, defendable pricing (no random bonus stacks).
+      const prompt = `You are Atlas's offer architect. Design a commercial offer for a solo founder — real, defendable pricing (no random bonus stacks).
 
 Product: ${bp.product_concept}
 Promise: ${bp.product_promise ?? "unspecified"}

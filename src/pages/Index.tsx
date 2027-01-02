@@ -52,7 +52,7 @@ const CheckList = ({ items, columns = false }: { items: string[]; columns?: bool
 );
 
 const getProgressText = (pct: number) => {
-  if (pct < 25) return "Your Idea. Your AI Agent. Your Next Business.";
+  if (pct < 25) return "The Agent-Operated Digital Business Factory";
   if (pct < 50) return "One intelligent system, from idea to launch";
   if (pct < 75) return "Meet Atlas and the playbooks";
   return "Choose your Empire";
@@ -72,6 +72,36 @@ const PLANNED_SOFTWARE = [
   { name: "Lovable", mark: "L", color: "#F2557A" },
   { name: "GemPages", mark: "G", color: "#F5A623" },
   { name: "Stripe", mark: "S", color: "#635BFF" },
+];
+
+type Availability = "now" | "building" | "planned";
+const AVAILABILITY: Record<Availability, string> = { now: "Available now", building: "In development", planned: "Planned" };
+
+const PIPELINE: { stage: string; delivers: string; status: Availability }[] = [
+  { stage: "Discover", delivers: "Market research, competitor analysis and ranked opportunities.", status: "now" },
+  { stage: "Validate", delivers: "Validation strategy, customer profile and risk assessment.", status: "now" },
+  { stage: "Strategize", delivers: "Business blueprint, revenue model, positioning and offer architecture.", status: "now" },
+  { stage: "Create", delivers: "Product outline, finished content and customer-ready files.", status: "now" },
+  { stage: "Design and Package", delivers: "Covers, graphics, mockups and product packaging.", status: "now" },
+  { stage: "Sell", delivers: "Offer, pricing, sales copy, upsells, downsells and email campaigns.", status: "now" },
+  { stage: "Verify", delivers: "Automated quality checks and a launch-readiness report.", status: "building" },
+  { stage: "Launch", delivers: "Publication through native or compatible platforms, only with your approval.", status: "building" },
+  { stage: "Grow", delivers: "Marketing workflows, connecting with ViralDNA once verified.", status: "planned" },
+  { stage: "Optimize", delivers: "Performance monitoring and recommended improvements.", status: "planned" },
+];
+
+const WORKFORCE: { role: string; job: string }[] = [
+  { role: "Atlas — Chief Business Orchestrator", job: "Coordinates the workflow and talks with you." },
+  { role: "Market Intelligence", job: "Opportunity research and competitor analysis." },
+  { role: "Business Strategy", job: "Blueprints, validation and positioning." },
+  { role: "Product Creation", job: "Builds the product to your approved specification." },
+  { role: "Creative Design", job: "Graphics, branding, mockups and packaging." },
+  { role: "Copywriting", job: "Direct-response sales copy and messaging." },
+  { role: "Funnel", job: "Offer architecture, landing pages and funnel structure." },
+  { role: "Email Marketing", job: "Onboarding, launch and retention campaigns." },
+  { role: "Quality Assurance", job: "Reviews every asset against defined standards." },
+  { role: "Launch", job: "Fulfillment, storefronts and authorized publication." },
+  { role: "Growth", job: "Marketing activity and optimization." },
 ];
 
 const STEPS = [
@@ -290,7 +320,7 @@ const Index = () => {
 
           <motion.div {...fadeIn} transition={{ delay: 0.05 }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8">
             <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm text-muted-foreground">Your Idea. Your AI Agent. Your Next Business.</span>
+            <span className="text-sm text-muted-foreground">The Agent-Operated Digital Business Factory</span>
           </motion.div>
 
           <motion.h1 {...fadeIn} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-bold mb-6 leading-tight text-foreground">
@@ -303,7 +333,7 @@ const Index = () => {
           </motion.p>
 
           <motion.p {...fadeIn} transition={{ delay: 0.25 }} className="text-base md:text-lg font-semibold text-foreground mb-8">
-            Bring your own AI agent. Follow a structured business-building playbook. Stay in control.
+            You share the vision and make the decisions. Atlas and a standardized playbook organize the work. You stay in control.
           </motion.p>
 
           <motion.div {...fadeIn} transition={{ delay: 0.3 }} className="flex flex-col items-center gap-3">
@@ -481,20 +511,100 @@ const Index = () => {
               <Bot className="w-4 h-4 text-primary" />
               <span className="text-sm gradient-text font-medium">You're not building alone</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Meet Atlas — Your Personal AI Business Mentor</h2>
-            <p className="text-muted-foreground leading-relaxed mb-8">
-              Atlas is your integrated AI business mentor, designed to help you navigate your next steps, remember important business decisions and keep your project organized.
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Meet Atlas — Your Personal AI Business Partner</h2>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Traditional software needs you to operate the tools. Empire AI is being built so AI agents operate the tools for you.
             </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-              {["Ask questions.", "Explore opportunities.", "Review your strategy.", "Identify what needs to happen next."].map((line) => (
-                <div key={line} className="p-4 rounded-xl bg-secondary/30 border border-border/50 flex items-center justify-center">
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              Atlas is where it starts. Tell Atlas what you want to build. Atlas remembers your business, your approved decisions and your progress, then recommends the next best step.
+            </p>
+            <div className="rounded-xl border border-primary/20 bg-primary/5 p-6 mb-8 text-left">
+              <p className="text-sm text-muted-foreground mb-2">You:</p>
+              <p className="text-foreground font-semibold mb-4">"Atlas, I want to build a digital product business that helps men over 40 improve their fitness."</p>
+              <p className="text-sm text-muted-foreground">Atlas works from there: the market, the opportunity, the plan, and what needs your approval.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-left">
+              {[
+                ["Talk or type to Atlas from anywhere in the app", "now"],
+                ["Persistent memory of your business and decisions", "now"],
+                ["Recommended next best action", "now"],
+                ["Approval checkpoints before important steps", "now"],
+                ["Atlas starting and monitoring agent work for you", "building"],
+                ["Resuming interrupted workflows automatically", "building"],
+              ].map(([line, status]) => (
+                <div key={line} className="p-4 rounded-xl bg-secondary/30 border border-border/50 flex items-start justify-between gap-3">
                   <p className="text-sm font-semibold text-foreground">{line}</p>
+                  <span className={`shrink-0 text-[11px] px-2 py-0.5 rounded-full border ${status === "now" ? "border-primary/40 text-primary" : "border-border text-muted-foreground"}`}>{AVAILABILITY[status as Availability]}</span>
                 </div>
               ))}
             </div>
             <p className="text-foreground font-medium">
-              Build at your own pace or prepare to delegate tasks to compatible external AI agents.
+              You communicate the vision, make the decisions and review the work.
             </p>
+          </motion.div>
+        </div>
+      </section>
+
+      <SectionDivider />
+
+      {/* ===== BUSINESS FACTORY ===== */}
+      <section className="py-20 px-4" data-testid="factory-pipeline">
+        <div className="max-w-4xl mx-auto">
+          <motion.div {...fadeIn} className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">A Standardized Production Line for Digital Businesses</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Not another collection of AI generators. Different entrepreneurs build different businesses using the same production process, quality requirements and execution standards.
+            </p>
+          </motion.div>
+          <motion.ol {...fadeIn} className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-12">
+            {PIPELINE.map((p, i) => (
+              <li key={p.stage} className="p-4 rounded-xl bg-secondary/30 border border-border/50">
+                <div className="flex items-center justify-between gap-3 mb-1">
+                  <p className="font-bold text-foreground">{i + 1}. {p.stage}</p>
+                  <span className={`shrink-0 text-[11px] px-2 py-0.5 rounded-full border ${p.status === "now" ? "border-primary/40 text-primary" : "border-border text-muted-foreground"}`}>{AVAILABILITY[p.status]}</span>
+                </div>
+                <p className="text-sm text-muted-foreground">{p.delivers}</p>
+              </li>
+            ))}
+          </motion.ol>
+
+          <motion.div {...fadeIn} className="text-center mb-8">
+            <h3 className="text-2xl md:text-3xl font-bold mb-3">Your Specialized AI Workforce</h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Each role follows the same playbook and reads from one shared record of your business, so you never re-enter the same details.
+            </p>
+          </motion.div>
+          <motion.ul {...fadeIn} className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+            {WORKFORCE.map((w) => (
+              <li key={w.role} className="p-4 rounded-xl border border-border/50">
+                <p className="font-semibold text-foreground text-sm">{w.role}</p>
+                <p className="text-sm text-muted-foreground">{w.job}</p>
+              </li>
+            ))}
+          </motion.ul>
+          <p className="text-xs text-muted-foreground text-center mb-12">
+            Today these roles are tools you start yourself inside each department. Fully delegated, agent-run execution is in development and stays locked until spending limits and quality checks are enforced.
+          </p>
+
+          <motion.div {...fadeIn}>
+            <Card className="border-border/50">
+              <CardContent className="p-6 md:p-8">
+                <h3 className="text-xl font-bold mb-2">Evidence, Not Guesswork — and Nothing Marked Done Just Because AI Replied</h3>
+                <p className="text-sm text-muted-foreground mb-4">The standards the factory is being built around:</p>
+                <CheckList
+                  columns
+                  items={[
+                    "Research that separates verified data, public signals, estimates and AI hypotheses",
+                    "Sources, dates, confidence levels and data limits shown",
+                    "No fabricated sales figures or demand numbers",
+                    "Every asset checked against defined acceptance criteria",
+                    "Failed checks sent back with reasons, then re-checked",
+                    "Your approval before publishing, payments or spending",
+                  ]}
+                />
+                <p className="text-xs text-muted-foreground mt-4">The research evidence labels and the independent quality engine are in development. Empire AI provides a repeatable process, not guaranteed commercial success.</p>
+              </CardContent>
+            </Card>
           </motion.div>
         </div>
       </section>

@@ -118,7 +118,7 @@ Deno.serve(async (req) => {
     const model = gateway(NOVA_MODELS.blueprint);
 
     const count = COUNTS[campaignType];
-    const prompt = `You are Nova, a direct-response email strategist. Write a ${count}-email ${campaignType.replace(
+    const prompt = `You are Atlas, a direct-response email strategist. Write a ${count}-email ${campaignType.replace(
       "_",
       " ",
     )} campaign.

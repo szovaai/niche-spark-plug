@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
       if (!lovableKey) throw new Error("missing_lovable_api_key");
       const gateway = createNovaGateway(lovableKey, getLovableAiGatewayRunId(req));
 
-      const prompt = `You are Nova's validation researcher. Assess whether this niche/problem is worth pursuing.
+      const prompt = `You are Atlas's validation researcher. Assess whether this niche/problem is worth pursuing.
 
 Niche: ${bp.niche}
 Audience: ${bp.target_audience ?? "unspecified"}

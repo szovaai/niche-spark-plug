@@ -1,4 +1,4 @@
-// Streaming Nova coach chat.
+// Streaming Atlas coach chat.
 // - Loads founder profile + active project + latest summary + last 8 unsummarized turns
 // - Streams via AI SDK
 // - Persists user + assistant UI messages in onFinish with parts + metadata

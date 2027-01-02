@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
     const { text } = await generateText({
       model,
       system:
-        "You are Nova's memory keeper. Summarize this conversation into a short, factual brief for future context: decisions made, preferences stated, open questions, and the next action. 6–10 short bullet points. No fluff.",
+        "You are Atlas's memory keeper. Summarize this conversation into a short, factual brief for future context: decisions made, preferences stated, open questions, and the next action. 6–10 short bullet points. No fluff.",
       prompt: transcript,
     });
 

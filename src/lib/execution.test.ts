@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canTransition, needsApproval, planRun, runSpend, validCeiling, type PlaybookRun, type RunMode } from "./execution";
+import { AUTOMATIC_EXECUTION_ENABLED, canTransition, needsApproval, planRun, runSpend, validCeiling, type PlaybookRun, type RunMode } from "./execution";
 import { DIGITAL_PRODUCT_PLAYBOOK as PB, resolvePlaybook } from "./playbooks";
 
 const step = (id: string) => PB.steps.find((s) => s.id === id)!;
@@ -53,13 +53,23 @@ describe("pause, resume and cancel", () => {
 describe("what a run does next", () => {
   it("guided waits for approval of the first step, then for a spending ceiling", () => {
     expect(planRun(PB, run(), stateAfter(), [], 0)).toMatchObject({ kind: "approve", step: { id: "research-market" } });
-    expect(planRun(PB, run(), stateAfter(), ["research-market"], 0)).toMatchObject({ kind: "ceiling", ceiling: 0 });
-    expect(planRun(PB, run({ credit_ceiling: 5 }), stateAfter(), ["research-market"], 0)).toMatchObject({ kind: "work", step: { id: "research-market" } });
+    expect(planRun(PB, run(), stateAfter(), ["research-market"], 0)).toMatchObject({ kind: "execution_locked", step: { id: "research-market" } });
   });
-  it("holds a spending step once the ceiling is reached, but not a free step", () => {
+  it("never clears a step that spends credits while automatic execution is locked, in any mode or at any ceiling", () => {
+    expect(AUTOMATIC_EXECUTION_ENABLED).toBe(false);
     const research = stateAfter();
-    expect(planRun(PB, run({ mode: "autopilot", credit_ceiling: 5 }), research, [], 4)).toMatchObject({ kind: "work" });
-    expect(planRun(PB, run({ mode: "autopilot", credit_ceiling: 5 }), research, [], 5)).toMatchObject({ kind: "ceiling", spent: 5, ceiling: 5 });
+    for (const mode of ["guided", "assisted", "autopilot"] as RunMode[]) {
+      for (const credit_ceiling of [0, 5, 10000]) {
+        const action = planRun(PB, run({ mode, credit_ceiling }), research, PB.steps.map((s) => s.id), 0);
+        expect(action).toMatchObject({ kind: "execution_locked", step: { id: "research-market" } });
+      }
+    }
+  });
+  it("authorizes nothing when the run was started on an older playbook version", () => {
+    expect(planRun(PB, run({ mode: "autopilot", credit_ceiling: 100, playbook_version: "1.0.0" }), stateAfter(), [], 0)).toEqual({ kind: "version_mismatch" });
+    expect(planRun(PB, run({ playbook_version: PB.version }), stateAfter(), [], 0)).toMatchObject({ kind: "approve" });
+  });
+  it("still suggests a free step by hand", () => {
     const choosing = stateAfter("m1:run_opportunity_research");
     expect(planRun(PB, run({ mode: "autopilot", credit_ceiling: 5 }), choosing, [], 99)).toMatchObject({ kind: "work", step: { id: "identify-needs" } });
   });

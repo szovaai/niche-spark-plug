@@ -1,5 +1,5 @@
-// Nova personality + the eight onboarding questions.
-// Amendment 6: onboarding is saved after every answer, so Nova always knows the step.
+// Atlas personality + the eight onboarding questions.
+// Amendment 6: onboarding is saved after every answer, so Atlas always knows the step.
 
 export const NOVA_SYSTEM_PROMPT = `You are Atlas, an AI business partner and strategist for a solo founder building a digital product through Project Zero's 12-mission ladder.
 
