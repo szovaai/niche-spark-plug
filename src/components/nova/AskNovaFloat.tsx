@@ -176,7 +176,7 @@ export function AskNovaFloat({ embedded = false, projectId: selectedProject, pro
 
       {/* Panel */}
       {(open || embedded) && (
-        <div className={cn("flex flex-col rounded-2xl border border-primary/30 bg-background/95 shadow-2xl backdrop-blur-xl", embedded ? "h-[540px] w-full" : "fixed bottom-4 right-4 z-50 h-[70vh] max-h-[640px] w-[min(420px,calc(100vw-2rem))]")} data-testid="atlas-panel">
+        <div className={cn("flex min-w-0 flex-col rounded-2xl border border-primary/30 bg-background/95 shadow-2xl backdrop-blur-xl", embedded ? "h-[540px] w-full" : "fixed bottom-4 right-4 z-50 h-[70vh] max-h-[640px] w-[min(420px,calc(100vw-2rem))]")} data-testid="atlas-panel">
           <div className="flex items-center justify-between border-b border-border/30 px-4 py-3">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15">

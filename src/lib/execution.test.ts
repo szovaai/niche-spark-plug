@@ -18,9 +18,10 @@ describe("approval checkpoints by mode", () => {
     expect(needsApproval(step("identify-needs"), "assisted")).toBe(true);
     expect(needsApproval(step("pricing-offer"), "assisted")).toBe(true);
   });
-  it("autopilot: only high-consequence steps wait for the owner", () => {
-    expect(needsApproval(step("pricing-offer"), "autopilot")).toBe(false);
-    expect(PB.steps.filter((s) => needsApproval(s, "autopilot")).map((s) => s.id).sort()).toEqual([...HIGH].sort());
+  it("autopilot never skips owner decisions or high-consequence approvals", () => {
+    expect(needsApproval(step("pricing-offer"), "autopilot")).toBe(true);
+    expect(needsApproval(step("identify-needs"), "autopilot")).toBe(true);
+    expect(needsApproval(step("research-market"), "autopilot")).toBe(false);
   });
   it("no mode skips approval for publishing, payments, emails, tracking or data sharing", () => {
     for (const mode of ["guided", "assisted", "autopilot"] as RunMode[]) {
@@ -30,12 +31,12 @@ describe("approval checkpoints by mode", () => {
 });
 
 describe("pause, resume and cancel", () => {
-  it("allows pause, resume, cancel and completion of an open run", () => {
+  it("allows pause, resume and cancel, but not unverified completion", () => {
     expect(canTransition("active", "paused")).toBe(true);
     expect(canTransition("paused", "active")).toBe(true);
     expect(canTransition("active", "cancelled")).toBe(true);
     expect(canTransition("paused", "cancelled")).toBe(true);
-    expect(canTransition("active", "completed")).toBe(true);
+    expect(canTransition("active", "completed")).toBe(false);
   });
   it("never reopens a cancelled or completed run, and never completes a paused one", () => {
     for (const to of ["active", "paused", "cancelled", "completed"] as const) {
@@ -71,7 +72,7 @@ describe("what a run does next", () => {
   });
   it("still suggests a free step by hand", () => {
     const choosing = stateAfter("m1:run_opportunity_research");
-    expect(planRun(PB, run({ mode: "autopilot", credit_ceiling: 5 }), choosing, [], 99)).toMatchObject({ kind: "work", step: { id: "identify-needs" } });
+    expect(planRun(PB, run({ mode: "autopilot", credit_ceiling: 5 }), choosing, ["identify-needs"], 99)).toMatchObject({ kind: "work", step: { id: "identify-needs" } });
   });
   it("an approval for one step does not approve another", () => {
     const choosing = stateAfter("m1:run_opportunity_research");

@@ -45,7 +45,7 @@ export function DashboardLayout({ children, title }: DashboardLayoutProps) {
         </div>
 
         <DashboardSidebar />
-        <SidebarInset className="flex-1">
+        <SidebarInset className="flex-1 min-w-0">
           {/* Top Header Bar — Glass */}
           <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b border-border/15 bg-background/60 backdrop-blur-2xl px-4">
             <SidebarTrigger className="md:hidden" />

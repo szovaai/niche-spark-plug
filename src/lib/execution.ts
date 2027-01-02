@@ -26,13 +26,13 @@ export const AUTOMATION_LOCK_REASON = "Automatic execution is locked until per-r
 /** Whether the owner must approve a step before it starts. No mode skips a high-consequence step. */
 export function needsApproval(step: PlaybookStep, mode: RunMode): boolean {
   if (step.approval.high_consequence) return true;
+  if (step.approval.level === "owner_required") return true;
   if (mode === "guided") return true;
-  if (mode === "assisted") return step.approval.level === "owner_required";
   return false;
 }
 
 const TRANSITIONS: Record<RunStatus, RunStatus[]> = {
-  active: ["paused", "cancelled", "completed"],
+  active: ["paused", "cancelled"],
   paused: ["active", "cancelled"],
   cancelled: [],
   completed: [],

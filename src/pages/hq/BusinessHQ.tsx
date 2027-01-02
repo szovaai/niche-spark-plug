@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { formatDistanceToNow } from "date-fns";
 import {
@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { MISSION_BY_ID } from "@/lib/missions";
@@ -41,6 +42,8 @@ type Task = { id: string; task_name: string; status: string; assigned_agent: str
 
 export default function BusinessHQ() {
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const selectedBusiness = params.get("business");
   const qc = useQueryClient();
   const { user, loading: authLoading } = useAuth();
 
@@ -49,23 +52,34 @@ export default function BusinessHQ() {
   }, [authLoading, user, navigate]);
 
   const hq = useQuery({
-    queryKey: ["hq", user?.id],
+    queryKey: ["hq", user?.id, selectedBusiness],
     enabled: !!user,
     queryFn: async () => {
       if (!user) throw new Error("Sign in first.");
       const uid = user.id;
-      const [proj, tasks, approvals, toolkits, emails] = await Promise.all([
-        db.from("business_projects").select("id, project_name, current_mission_id, overall_progress_pct").eq("user_id", uid).order("updated_at", { ascending: false }).limit(1),
-        db.from("nova_tasks").select("id, task_name, status, assigned_agent, created_at, completed_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(50),
-        db.from("approval_requests").select("id, category, title, summary, requested_by, link_path, created_at").eq("user_id", uid).eq("status", "pending").order("created_at", { ascending: false }),
+      const proj = await db.from("business_projects").select("id, project_name, current_mission_id, overall_progress_pct")
+        .eq("user_id", uid).order("updated_at", { ascending: false }).order("id").limit(100);
+      if (proj.error) throw proj.error;
+      const project = selectedBusiness ? proj.data?.find((p: { id: string }) => p.id === selectedBusiness) : proj.data?.[0];
+      if (selectedBusiness && !project) throw new Error("Selected business is not available.");
+      let taskQuery = db.from("nova_tasks").select("id, task_name, status, assigned_agent, created_at, completed_at")
+        .eq("user_id", uid).order("created_at", { ascending: false }).order("id").limit(50);
+      let approvalQuery = db.from("approval_requests").select("id, category, title, summary, requested_by, link_path, created_at")
+        .eq("user_id", uid).eq("status", "pending").order("created_at", { ascending: false }).order("id").limit(100);
+      taskQuery = project ? taskQuery.eq("project_id", project.id) : taskQuery.is("project_id", null);
+      approvalQuery = project ? approvalQuery.eq("project_id", project.id) : approvalQuery.is("project_id", null);
+      const [tasks, approvals, toolkits, emails] = await Promise.all([
+        taskQuery,
+        approvalQuery,
         db.from("toolkits").select("id", { count: "exact", head: true }).eq("user_id", uid),
         db.from("email_campaigns").select("id", { count: "exact", head: true }).eq("user_id", uid),
       ]);
-      if (proj.error) throw proj.error;
+      if (tasks.error || approvals.error || toolkits.error || emails.error) throw tasks.error ?? approvals.error ?? toolkits.error ?? emails.error;
       return {
-        project: proj.data?.[0] ?? null,
+        businesses: proj.data ?? [],
+        project: project ?? null,
         tasks: (tasks.data ?? []) as Task[],
-        approvals: (approvals.error ? [] : approvals.data ?? []) as Approval[],
+        approvals: (approvals.data ?? []) as Approval[],
         productCount: toolkits.count ?? 0,
         emailCount: emails.count ?? 0,
       };
@@ -126,11 +140,18 @@ export default function BusinessHQ() {
               : `Hi ${firstName} — let's find the right business for you. I'll guide every step.`}
           </p>
           <div className="max-w-xs pt-1"><CreditsBadge /></div>
+          {hq.data.businesses.length > 0 && <div className="max-w-sm pt-2">
+            <label htmlFor="hq-business" className="text-xs font-semibold text-muted-foreground">Active business</label>
+            <Select value={project?.id} onValueChange={(v) => setParams((p) => { p.set("business", v); return p; })}>
+              <SelectTrigger id="hq-business"><SelectValue /></SelectTrigger>
+              <SelectContent>{hq.data.businesses.map((b: { id: string; project_name: string }) => <SelectItem key={b.id} value={b.id}>{b.project_name}</SelectItem>)}</SelectContent>
+            </Select>
+          </div>}
         </section>
 
         {/* Atlas command center */}
         <section className="grid lg:grid-cols-5 gap-4" data-testid="atlas-command-center">
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 min-w-0">
             <AskNovaFloat embedded projectId={project?.id ?? null} projectName={project?.project_name} />
           </div>
           <div className="lg:col-span-2 space-y-3">
@@ -195,10 +216,10 @@ export default function BusinessHQ() {
             <Metric icon={ShoppingCart} label="Orders" empty="No sales yet" />
             <Metric icon={Users} label="Website visitors" empty="Publish a site to track" />
             <Metric icon={Gauge} label="Conversion rate" empty="Needs visitors + sales" />
-            <Metric icon={Mail} label="Email campaigns" value={emailCount} />
+            <Metric icon={Mail} label="Email campaigns · account" value={emailCount} />
             <Metric icon={Users} label="Leads" empty="Lead capture coming soon" />
-            <Metric icon={Package} label="Products created" value={productCount} />
-            <Metric icon={Bot} label="AI tasks completed" value={done.length} />
+            <Metric icon={Package} label="Products created · account" value={productCount} />
+            <Metric icon={Bot} label="Recent AI tasks completed" value={done.length} />
           </div>
         </section>
 
@@ -256,6 +277,13 @@ export default function BusinessHQ() {
         </div>
 
         <BusinessTeam projectId={project?.id} />
+        <Card>
+          <CardHeader className="pb-2"><CardTitle className="text-base">Recently completed work</CardTitle></CardHeader>
+          <CardContent className="space-y-2">
+            {done.length === 0 ? <p className="text-sm text-muted-foreground">No completed work for this business yet.</p> : done.slice(0, 5).map((t) => <div key={t.id} className="flex items-center gap-2 rounded-md border p-3 text-sm"><CheckCircle2 className="h-4 w-4 text-primary shrink-0" /><span>{t.task_name}</span></div>)}
+            {project && <Button variant="outline" size="sm" asChild><Link to={`/project/${project.id}/reference`}>Open saved assets</Link></Button>}
+          </CardContent>
+        </Card>
 
         {/* Integration status */}
         <Card data-testid="integration-status">

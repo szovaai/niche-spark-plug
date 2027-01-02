@@ -867,8 +867,8 @@ import { z as z9 } from "npm:zod@^4.4.3";
 var AUTOMATIC_EXECUTION_ENABLED = false;
 function needsApproval(step, mode) {
   if (step.approval.high_consequence) return true;
+  if (step.approval.level === "owner_required") return true;
   if (mode === "guided") return true;
-  if (mode === "assisted") return step.approval.level === "owner_required";
   return false;
 }
 function planRun(pb, run, state, approvedStepIds, spentCredits) {
@@ -900,12 +900,15 @@ var get_playbook_run_default = defineTool12({
     const { data: run, error } = await supabase.from("playbook_runs").select("id, mode, status, credit_ceiling, playbook_id, playbook_version, created_at, ended_at").eq("project_id", project_id).order("created_at", { ascending: false }).limit(1).maybeSingle();
     if (error) return fail("Could not load the run. Try again.");
     if (!run) return ok({ business, run: null, note: "The owner has not started a run for this business." });
+    let taskQuery = supabase.from("nova_tasks").select("status, credit_cost").eq("project_id", project_id).gte("created_at", run.created_at);
+    if (run.ended_at) taskQuery = taskQuery.lte("created_at", run.ended_at);
     const [approvals, tasks, state] = await Promise.all([
       supabase.from("playbook_run_approvals").select("step_id").eq("run_id", run.id),
-      supabase.from("nova_tasks").select("status, credit_cost").eq("project_id", project_id).gte("created_at", run.created_at).limit(1e3),
+      taskQuery.limit(1e3),
       loadPlaybookState(scope, project_id)
     ]);
     if (approvals.error || tasks.error || !state) return fail("Could not load the run. Try again.");
+    if (tasks.data.length >= 1e3) return fail("Task history exceeds the planning summary limit; no spending decision can be made.");
     const { spent, failed } = runSpend(tasks.data ?? []);
     const action = planRun(DIGITAL_PRODUCT_PLAYBOOK, run, state, (approvals.data ?? []).map((a) => a.step_id), spent);
     return ok({
@@ -916,7 +919,8 @@ var get_playbook_run_default = defineTool12({
         status: run.status,
         started_at: run.created_at,
         playbook: { id: run.playbook_id, version: run.playbook_version },
-        credits: { ceiling: run.credit_ceiling, spent, remaining: Math.max(0, run.credit_ceiling - spent), failed_generations: failed }
+        credits: { ceiling: run.credit_ceiling, spent, remaining: Math.max(0, run.credit_ceiling - spent), failed_generations: failed },
+        spend_scope: "Task charges during this run's time window, not an enforced per-run budget"
       },
       waiting_on: {
         kind: action.kind,

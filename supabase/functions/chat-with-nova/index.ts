@@ -61,24 +61,32 @@ Deno.serve(async (req) => {
       return json(403, { error: "conversation_forbidden" });
     }
 
-    // Load context: founder profile + project + latest summary + active turns
+    // Resolve the conversation business before loading memory. Explicit business
+    // conversations never fall back to another workspace.
+    let projectId = conv.project_id as string | null;
+    if (!projectId) {
+      const { data: latest, error } = await supabase.from("business_projects").select("id")
+        .eq("user_id", userId).order("updated_at", { ascending: false }).limit(1);
+      if (error) return json(500, { error: "business_context_unavailable" });
+      projectId = latest?.[0]?.id ?? null;
+    }
+    if (projectId) {
+      const { data: owned, error } = await supabase.from("business_projects").select("id")
+        .eq("id", projectId).eq("user_id", userId).maybeSingle();
+      if (error || !owned) return json(403, { error: "business_forbidden" });
+    }
+    const summaryQuery = supabase.from("nova_memories").select("content, created_at")
+      .eq("user_id", userId).eq("memory_type", "summary");
+    const notesQuery = supabase.from("nova_memories").select("memory_type, content, importance")
+      .eq("user_id", userId).in("memory_type", ["decision", "preference", "open_question", "coach_note"]);
+    // Null is queried with IS NULL, never equality.
+    const scopedSummary = conv.project_id ? summaryQuery.eq("project_id", conv.project_id) : summaryQuery.is("project_id", null);
+    const scopedNotes = projectId ? notesQuery.eq("project_id", projectId) : notesQuery.is("project_id", null);
+    // Load context: founder profile + scoped summary and notes
     const [profileRes, summaryRes, memoriesRes] = await Promise.all([
       supabase.from("founder_profiles").select("*").eq("user_id", userId).maybeSingle(),
-      supabase
-        .from("nova_memories")
-        .select("content, created_at")
-        .eq("user_id", userId)
-        .eq("memory_type", "summary")
-        .eq("project_id", conv.project_id ?? null as unknown as string)
-        .order("created_at", { ascending: false })
-        .limit(1),
-      supabase
-        .from("nova_memories")
-        .select("memory_type, content, importance")
-        .eq("user_id", userId)
-        .in("memory_type", ["decision", "preference", "open_question", "coach_note"])
-        .order("importance", { ascending: false })
-        .limit(8),
+      scopedSummary.order("created_at", { ascending: false }).limit(1),
+      scopedNotes.order("importance", { ascending: false }).limit(8),
     ]);
 
     const profile = profileRes.data;
@@ -96,19 +104,13 @@ Deno.serve(async (req) => {
     const summaryBlock = summary ? `# Earlier conversation summary\n${summary}` : "";
 
     // Business workspace context (Phase 8: mentor knows the active business)
-    let projectId = conv.project_id as string | null;
-    if (!projectId) {
-      const { data: latest } = await supabase.from("business_projects").select("id")
-        .eq("user_id", userId).order("updated_at", { ascending: false }).limit(1);
-      projectId = latest?.[0]?.id ?? null;
-    }
     let businessBlock = "# Active business\n(none yet — help the user pick an opportunity first)";
     if (projectId) {
       const [projRes, bpRes, apprRes, taskRes] = await Promise.all([
-        supabase.from("business_projects").select("project_name, current_mission_id, overall_progress_pct").eq("id", projectId).maybeSingle(),
+        supabase.from("business_projects").select("project_name, current_mission_id, overall_progress_pct").eq("id", projectId).eq("user_id", userId).maybeSingle(),
         supabase.from("business_blueprints").select("business_name, niche, target_audience, customer_problem, desired_outcome, product_concept, offer_summary, price, order_bump, upsell, downsell, brand_voice, launch_date, sales_profile").eq("project_id", projectId).maybeSingle(),
-        supabase.from("approval_requests").select("title").eq("user_id", userId).eq("status", "pending").limit(5),
-        supabase.from("nova_tasks").select("task_name, status").eq("user_id", userId).order("created_at", { ascending: false }).limit(6),
+        supabase.from("approval_requests").select("title").eq("user_id", userId).eq("project_id", projectId).eq("status", "pending").limit(5),
+        supabase.from("nova_tasks").select("task_name, status").eq("user_id", userId).eq("project_id", projectId).order("created_at", { ascending: false }).limit(6),
       ]);
       const p = projRes.data; const bp = bpRes.data ?? {};
       const filled = Object.entries(bp).filter(([, v]) => v !== null && v !== "" && !(typeof v === "object" && Object.keys(v as object).length === 0))

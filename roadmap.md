@@ -1,12 +1,13 @@
 # Roadmap — PDF Empire AI MVP 3.0
 
 ## Empire AI 2.0 — all four starting areas (approved December 28)
-- [ ] Audit the uploaded brief against the app and publish a phased gap report.
-- [ ] Strengthen execution safeguards and check run controls; do not enable paid execution without enforceable reservations.
-- [ ] Rename the visible Nova assistant to Atlas and add conversation-first Business HQ controls using existing business memory.
-- [ ] Update the sales letter to match the new vision with honest availability labels.
-- [ ] Verify tests and desktop/mobile screens; report remaining external dependencies.
+- [x] Audit the uploaded brief against the app and publish a phased gap report.
+- [x] Strengthen execution safeguards and check run controls; do not enable paid execution without enforceable reservations.
+- [x] Rename the visible Nova assistant to Atlas and add conversation-first Business HQ controls using existing business memory.
+- [x] Update the sales letter to match the new vision with honest availability labels.
+- [x] Verify tests and desktop/mobile screens; report remaining external dependencies.
 - The uploaded brief stops midway through section 12; the unseen remainder waits on the user. No paid inference or payment activation is authorized by “All”.
+- Audit and phased roadmap: /mnt/documents/Empire_AI_2_0_Audit_and_Roadmap.md; 91 tests pass. Automatic execution remains deliberately locked; safe reservations, independent acceptance, real-agent verification and missing brief sections are open dependencies, not completed features.
 Full audit: /mnt/documents/PDF_Empire_MVP3_Audit_and_Plan.md
 
 ## Empire AI 4.0 — Phase 1: Bring Your Own AI Agent (directive Dec 17; Phase 1 only)
