@@ -162,6 +162,20 @@
       "when": 1798912587799,
       "tag": "0022_retain_financial_history_after_business_deletion",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798916950608,
+      "tag": "0023_paginated_owner_financial_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798917113280,
+      "tag": "0024_link_paginated_charges_to_assignments",
+      "breakpoints": true
     }
   ]
 }

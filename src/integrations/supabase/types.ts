@@ -3541,6 +3541,18 @@ export type Database = {
         Args: { _output?: Json; _task_id: string; _user_id: string }
         Returns: Json
       }
+      financial_history_page: {
+        Args: {
+          _before_id?: string
+          _before_time?: string
+          _from?: string
+          _kind?: string
+          _page_size?: number
+          _project_id?: string
+          _to?: string
+        }
+        Returns: Json
+      }
       financial_summary: {
         Args: { _from?: string; _project_id?: string; _to?: string }
         Returns: Json

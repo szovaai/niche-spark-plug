@@ -48,7 +48,7 @@ const PLANS = [
 const FAQS = [
   { q: "What if I’m not an expert?", a: "Start with a question you can answer from experience. Keep the product small and honest about what it covers. You still need to check your advice and any facts before sharing it." },
   { q: "What if nobody wants my idea?", a: "Ask potential buyers how they handle the problem now and whether your idea would help. Atlas can help you prepare those questions. The Blueprint Readiness Report checks saved decisions. It cannot prove demand or tell you that people will buy." },
-  { q: "What does it cost to start?", a: "Discover is $0 with limited AI generation credits. The Blueprint Readiness Report uses zero credits. Other AI generation can use credits, so check the cost shown before approving work. The paid plans below are listed for reference. Paid signup and checkout are not available." },
+  { q: "What does it cost to start?", a: "Discover is $0 with limited AI generation credits. The Blueprint Readiness Report uses zero credits. Other AI generation can use credits, so check the cost shown before approving work. The paid plans are listed for reference. Paid signup and checkout are not available." },
   { q: "What do I still need to do?", a: "You choose the buyer, talk to potential customers, review the suggestions and create or edit the final product. You check calculations and content, decide your price and arrange how to sell and deliver it. Empire AI does not do this work autonomously." },
   { q: "Will Empire AI make the cupcake spreadsheet for me?", a: "The Cupcake Pricing Kit is an illustrative idea with a sample worksheet shown on this page. It is not a customer story or a promise of an automatically generated spreadsheet. You would need to create and test your own worksheet." },
 ];
@@ -200,7 +200,7 @@ const Index = () => {
           <div className="max-w-6xl mx-auto">
             <motion.div {...fadeIn} className="text-center mb-8">
               <h2 id="plans-heading" className="text-2xl md:text-4xl font-bold mb-4">Start with free signup.</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">These are the four listed homepage plans. Paid signup and checkout are not available. Every button below opens the existing signup or dashboard, not a purchase.</p>
+              <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">Explore your first idea with Discover. Paid plans are shown for reference and cannot be purchased yet. Each button opens free signup or your existing dashboard.</p>
             </motion.div>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
               {PLANS.map((plan) => (
