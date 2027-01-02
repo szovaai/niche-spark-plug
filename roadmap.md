@@ -1,12 +1,21 @@
 # Roadmap — PDF Empire AI MVP 3.0
 
+## Empire AI 2.1 — safe execution (January 2, 2027)
+- [x] Audit existing architecture, authorization, credits, missions, Atlas and agent access.
+- [x] Finish a working first increment: persistent zero-cost jobs, enforced lifecycle, version-bound approvals, append-only history and verified Blueprint Readiness Reports.
+- [x] Verify first-party restrictions and owner actions, same-input idempotency, stale approval invalidation, terminal states, saved reports and mobile/desktop management; live second-user/agent-token checks remain unperformed.
+- [x] Write the release roadmap and detailed completion/continuation report: .lovable/empire-ai-2.1-roadmap.md and Files completion report.
+- Remaining release increments: paid reservation/budget safeguards (keep locked); durable asynchronous leased workers; full Approval Center and Production Board; Atlas natural-language dispatch; full recovery/concurrency tests. These are not completed by a zero-cost transactional workflow.
+- Phases 2.2 Business DNA and evidence-backed intelligence; 2.3 product factory and independent QA; 2.4 Atlas orchestration; 2.5 commerce; 2.6 marketing; 2.7 external workforce; 2.8 bounded automation remain planned.
+- Do not change pricing, redesign the sales page, publish, spend on AI, or enable external actions in this release.
+
 ## Empire AI 2.0 — all four starting areas (approved December 28)
 - [x] Audit the uploaded brief against the app and publish a phased gap report.
 - [x] Strengthen execution safeguards and check run controls; do not enable paid execution without enforceable reservations.
 - [x] Rename the visible Nova assistant to Atlas and add conversation-first Business HQ controls using existing business memory.
 - [x] Update the sales letter to match the new vision with honest availability labels.
 - [x] Verify tests and desktop/mobile screens; report remaining external dependencies.
-- The uploaded brief stops midway through section 12; the unseen remainder waits on the user. No paid inference or payment activation is authorized by “All”.
+- Superseded by the complete Empire AI 2.1 brief received January 2, 2027. No paid inference or payment activation is authorized.
 - Audit and phased roadmap: /mnt/documents/Empire_AI_2_0_Audit_and_Roadmap.md; 91 tests pass. Automatic execution remains deliberately locked; safe reservations, independent acceptance, real-agent verification and missing brief sections are open dependencies, not completed features.
 Full audit: /mnt/documents/PDF_Empire_MVP3_Audit_and_Plan.md
 

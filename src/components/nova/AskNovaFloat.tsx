@@ -4,7 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Sparkles, Mic, MicOff, Volume2, VolumeX, X, Loader2 } from "lucide-react";
 import { AtlasConversation } from "@/components/nova/AtlasConversation";
 import { useActiveProject } from "@/hooks/useActiveProject";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +25,16 @@ export function AskNovaFloat({ embedded = false, projectId: selectedProject, pro
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const readiness = useQuery({
+    queryKey: ["execution-jobs", user?.id, projectId, "atlas-latest"], enabled: !!user && !!projectId,
+    queryFn: async () => {
+      const result = await supabase.from("execution_jobs").select("id,status,quality_status,output_json")
+        .eq("user_id", user!.id).eq("project_id", projectId!).eq("status", "completed")
+        .eq("quality_status", "verified").order("created_at", { ascending: false }).order("id").limit(1).maybeSingle();
+      if (result.error) throw result.error;
+      return result.data;
+    },
+  });
 
   useEffect(() => {
     const show = (event: Event) => {
@@ -209,7 +221,14 @@ export function AskNovaFloat({ embedded = false, projectId: selectedProject, pro
             </div>
           </div>
 
-          <div className="flex-1 overflow-hidden">
+          {projectId && <div className="border-b border-border/30 px-4 py-2 text-xs space-y-1">
+            {readiness.data && <p className="text-primary">Saved readiness report · {((readiness.data.output_json as { missing_information?: string[] })?.missing_information ?? []).length} missing decisions · 0 credits</p>}
+            <Link className="inline-flex min-h-8 items-center text-primary underline" to={`/hq?business=${projectId}${readiness.data ? `&assignment=${readiness.data.id}` : ""}#production`}>
+              {readiness.data ? "Review saved readiness report" : "Review my business · zero-credit assignment"}
+            </Link>
+            {readiness.isError && <p className="text-muted-foreground">Could not check your latest report. Open assignments to retry.</p>}
+          </div>}
+          <div className="flex-1 min-h-0 overflow-hidden">
               <AtlasConversation
                 key={projectId ?? "general"}
                 projectId={projectId}

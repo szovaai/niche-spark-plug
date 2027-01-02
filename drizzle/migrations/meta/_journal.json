@@ -113,6 +113,27 @@
       "when": 1798910371428,
       "tag": "0015_align_playbook_approval_steps",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1798911037148,
+      "tag": "0016_zero_cost_execution_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798911184227,
+      "tag": "0017_harden_execution_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798911218386,
+      "tag": "0018_restrict_execution_direct_writes",
+      "breakpoints": true
     }
   ]
 }

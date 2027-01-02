@@ -825,6 +825,190 @@ export type Database = {
         }
         Relationships: []
       }
+      execution_events: {
+        Row: {
+          action: string
+          created_at: string
+          details: NonNullable<Json>
+          id: number
+          job_id: string
+          project_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: never
+          job_id: string
+          project_id: string
+          user_id: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: never
+          job_id?: string
+          project_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_events_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "execution_jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "execution_events_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "business_projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "execution_events_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      execution_jobs: {
+        Row: {
+          actual_credits: number
+          approval_required: boolean
+          approved_at: string | null
+          approved_input_version: string | null
+          assigned_role: string
+          completed_at: string | null
+          created_at: string
+          department: string
+          dependencies: string[]
+          error_info: Json | null
+          estimated_credits: number
+          expected_outputs: NonNullable<Json>
+          id: string
+          idempotency_key: string
+          input_json: NonNullable<Json>
+          input_version: string
+          max_retries: number
+          output_json: Json | null
+          playbook_id: string
+          playbook_version: string
+          priority: number
+          project_id: string
+          quality_status: string
+          reserved_credits: number
+          retry_count: number
+          run_id: string | null
+          started_at: string | null
+          status: string
+          step_id: string
+          title: string
+          tool: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actual_credits?: number
+          approval_required?: boolean
+          approved_at?: string | null
+          approved_input_version?: string | null
+          assigned_role?: string
+          completed_at?: string | null
+          created_at?: string
+          department?: string
+          dependencies?: string[]
+          error_info?: Json | null
+          estimated_credits?: number
+          expected_outputs?: NonNullable<Json>
+          id?: string
+          idempotency_key: string
+          input_json: NonNullable<Json>
+          input_version: string
+          max_retries?: number
+          output_json?: Json | null
+          playbook_id?: string
+          playbook_version?: string
+          priority?: number
+          project_id: string
+          quality_status?: string
+          reserved_credits?: number
+          retry_count?: number
+          run_id?: string | null
+          started_at?: string | null
+          status?: string
+          step_id?: string
+          title?: string
+          tool?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          actual_credits?: number
+          approval_required?: boolean
+          approved_at?: string | null
+          approved_input_version?: string | null
+          assigned_role?: string
+          completed_at?: string | null
+          created_at?: string
+          department?: string
+          dependencies?: string[]
+          error_info?: Json | null
+          estimated_credits?: number
+          expected_outputs?: NonNullable<Json>
+          id?: string
+          idempotency_key?: string
+          input_json?: NonNullable<Json>
+          input_version?: string
+          max_retries?: number
+          output_json?: Json | null
+          playbook_id?: string
+          playbook_version?: string
+          priority?: number
+          project_id?: string
+          quality_status?: string
+          reserved_credits?: number
+          retry_count?: number
+          run_id?: string | null
+          started_at?: string | null
+          status?: string
+          step_id?: string
+          title?: string
+          tool?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_jobs_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "business_projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "execution_jobs_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "playbook_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "execution_jobs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       founder_profiles: {
         Row: {
           audience: string | null
@@ -3016,6 +3200,7 @@ export type Database = {
         Args: { _invitation_id: string }
         Returns: string
       }
+      build_readiness_report: { Args: { _source: Json }; Returns: Json }
       can_view_business: { Args: { _project_id: string }; Returns: boolean }
       check_and_reset_daily_limits: {
         Args: { p_user_id: string }
@@ -3031,6 +3216,14 @@ export type Database = {
         Returns: number
       }
       clean_expired_cache: { Args: Record<PropertyKey, never>; Returns: number }
+      decide_readiness_assignment: {
+        Args: { _action: string; _input_version: string; _job_id: string }
+        Returns: Json
+      }
+      execution_transition_allowed: {
+        Args: { _from: string; _to: string }
+        Returns: boolean
+      }
       finalize_task_credits: {
         Args: { _output?: Json; _task_id: string }
         Returns: Json
@@ -3059,6 +3252,10 @@ export type Database = {
       increment_page_views: { Args: { page_slug: string }; Returns: undefined }
       increment_search_count: { Args: { p_user_id: string }; Returns: Json }
       increment_view_count: { Args: { p_user_id: string }; Returns: Json }
+      readiness_source: {
+        Args: { _project_id: string; _user_id: string }
+        Returns: Json
+      }
       release_task_credits: {
         Args: { _error?: string; _task_id: string }
         Returns: Json
@@ -3066,6 +3263,14 @@ export type Database = {
       release_task_credits_for_user: {
         Args: { _error?: string; _task_id: string; _user_id: string }
         Returns: Json
+      }
+      request_readiness_assignment: {
+        Args: {
+          _idempotency_key: string
+          _project_id: string
+          _run_id?: string
+        }
+        Returns: string
       }
       reserve_task_credits: {
         Args: {

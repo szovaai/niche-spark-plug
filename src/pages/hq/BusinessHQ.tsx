@@ -22,6 +22,7 @@ import { CreditsBadge } from "@/components/nova/CreditsBadge";
 import { BusinessTeam } from "@/components/nova/BusinessTeam";
 import { AskNovaFloat } from "@/components/nova/AskNovaFloat";
 import { INTEGRATIONS, STATUS_LABEL } from "@/lib/integrations";
+import { ProductionAssignments } from "./ProductionAssignments";
 
 const ATLAS_PROMPTS = [
   "Find my next business opportunity.",
@@ -166,6 +167,8 @@ export default function BusinessHQ() {
             </div>
           </div>
         </section>
+
+        {project && <ProductionAssignments key={project.id} projectId={project.id} projectName={project.project_name} />}
 
         {/* Departments */}
         <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">

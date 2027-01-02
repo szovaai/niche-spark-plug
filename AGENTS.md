@@ -25,3 +25,5 @@
 - Playbook runs are planning records: AUTOMATIC_EXECUTION_ENABLED in src/lib/execution.ts stays false and the playbook_runs/playbook_run_approvals triggers force a zero ceiling, refuse "completed" and pin the playbook id/version and step ids, until per-run credit reservations and asset verification exist; bumping the playbook version or steps needs a matching trigger migration.
 - The assistant is named Atlas in everything users read; code identifiers, tables (nova_*), function names and routes keep "nova" so saved data and links keep working.
 - Atlas conversations are looked up in Cloud by owner + business (AtlasConversation), never cached in browser storage, and are created only when the user starts one.
+
+- Zero-cost execution uses execution_jobs with exact-version owner RPC approvals and immutable verified output; keep paid/leased execution locked and nova_tasks for legacy generation credits.
