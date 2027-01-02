@@ -96,6 +96,7 @@ const growItems = [
   { title: "Analytics", url: "/tools/analytics", icon: Map, tip: "Real performance data" },
 ];
 const manageItems = [
+  { title: "Credits & Usage", url: "/credits", icon: Sparkles, tip: "Credit balance, spending limits and safety" },
   { title: "My Downloads", url: "/library", icon: Download, tip: "Your customer library" },
   { title: "Playbook", url: "/playbook", icon: ListChecks, tip: "The step-by-step plan agents follow" },
   { title: "AI Agents", url: "/agents", icon: Bot, tip: "Connect your own AI agent" },

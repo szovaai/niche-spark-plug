@@ -15,12 +15,18 @@ export function useCreditBalance() {
       setLoading(false);
       return;
     }
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("v_credit_balance")
       .select("balance, reserved")
       .eq("user_id", user.id)
       .maybeSingle();
-    setBalance(data?.balance ?? 0);
+    if (error || !data) {
+      setBalance(null);
+      setReserved(0);
+      setLoading(false);
+      return;
+    }
+    setBalance(data.balance);
     setReserved(data?.reserved ?? 0);
     setLoading(false);
   }, [user]);

@@ -27,3 +27,5 @@
 - Atlas conversations are looked up in Cloud by owner + business (AtlasConversation), never cached in browser storage, and are created only when the user starts one.
 
 - Zero-cost execution uses execution_jobs with exact-version owner RPC approvals and immutable verified output; keep paid/leased execution locked and nova_tasks for legacy generation credits.
+
+- Assignment accounting shares credit_ledger and the legacy per-owner advisory lock; assignment_credit_holds is separate because legacy reservations require nova_tasks. Only trusted service RPCs settle; financial tests use a separate localhost PostgreSQL cluster with synthetic contracts, never Cloud credits.

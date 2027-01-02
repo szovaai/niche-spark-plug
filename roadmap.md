@@ -1,5 +1,13 @@
 # Roadmap — PDF Empire AI MVP 3.0
 
+## Phase 2.1B — financial controls (current)
+- [x] Audit and implement assignment accounting on the existing ledger; preserve balances and manual generation.
+- [x] Implement the first financial increment: atomic holds, exactly-once settlement/release, zero-default account/business/run ceilings, owner freeze and retained uncertain holds. Paid execution remains locked; generalized revision cycles and evidence-based resolution remain unimplemented.
+- [x] Exercise synthetic accounting and actual concurrent PostgreSQL connections, clean local fixtures, and run 127 passing tests (96 original + 31 new).
+- [x] Add Credits & Usage, HQ emergency controls and deterministic owner-authorized Atlas summaries; verify real read-only desktop/mobile displays and confirmation cancellation. Freeze/settlement exercised in isolated PostgreSQL, not on real customer financial records.
+- [x] Report the highest-priority working increment and exact continuation point; keep paid execution, providers, billing and publishing locked.
+- Phase 2.1B remains partial: full proposal pricing/permission approvals for future paid tools, trusted provider metering/evidence, reconciliation resolution, full history pagination, per-revision accounting, run-limit UI and live second-user/agent financial acceptance remain locked or planned. Do not start Phase 2.1C.
+
 ## Empire AI 2.1 — safe execution (January 2, 2027)
 - [x] Audit existing architecture, authorization, credits, missions, Atlas and agent access.
 - [x] Finish a working first increment: persistent zero-cost jobs, enforced lifecycle, version-bound approvals, append-only history and verified Blueprint Readiness Reports.

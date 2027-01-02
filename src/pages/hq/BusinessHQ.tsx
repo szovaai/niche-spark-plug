@@ -23,6 +23,7 @@ import { BusinessTeam } from "@/components/nova/BusinessTeam";
 import { AskNovaFloat } from "@/components/nova/AskNovaFloat";
 import { INTEGRATIONS, STATUS_LABEL } from "@/lib/integrations";
 import { ProductionAssignments } from "./ProductionAssignments";
+import { SpendingControls } from "./SpendingControls";
 
 const ATLAS_PROMPTS = [
   "Find my next business opportunity.",
@@ -149,6 +150,8 @@ export default function BusinessHQ() {
             </Select>
           </div>}
         </section>
+
+        <SpendingControls projectId={project?.id} />
 
         {/* Atlas command center */}
         <section className="grid lg:grid-cols-5 gap-4" data-testid="atlas-command-center">

@@ -134,6 +134,34 @@
       "when": 1798911218386,
       "tag": "0018_restrict_execution_direct_writes",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798912248882,
+      "tag": "0019_assignment_financial_controls",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1798912440451,
+      "tag": "0020_harden_assignment_financial_lock_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1798912502680,
+      "tag": "0021_restrict_financial_privileges_and_admin_summary",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1798912587799,
+      "tag": "0022_retain_financial_history_after_business_deletion",
+      "breakpoints": true
     }
   ]
 }

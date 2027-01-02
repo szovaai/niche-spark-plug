@@ -26,7 +26,7 @@ export function CreditsBadge() {
           <div>Balance: {balance}</div>
           {reserved > 0 && <div>Reserved: {reserved}</div>}
           <div className="mt-1 text-muted-foreground">
-            Chatting with Atlas is free. Big AI tasks cost 1–5.
+            Application credits and AI provider costs are separate. Review Credits & Usage for recorded charges.
           </div>
         </div>
       </TooltipContent>

@@ -153,6 +153,82 @@ export type Database = {
           },
         ]
       }
+      assignment_credit_holds: {
+        Row: {
+          actual_credits: number
+          amount: number
+          contract_version: string
+          created_at: string
+          evidence: NonNullable<Json>
+          expires_at: string
+          id: string
+          input_version: string
+          job_id: string
+          pricing_version: string
+          project_id: string
+          provider_started_at: string | null
+          run_id: string | null
+          settled_at: string | null
+          status: string
+          tool: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actual_credits?: number
+          amount: number
+          contract_version: string
+          created_at?: string
+          evidence?: NonNullable<Json>
+          expires_at?: string
+          id?: string
+          input_version: string
+          job_id: string
+          pricing_version: string
+          project_id: string
+          provider_started_at?: string | null
+          run_id?: string | null
+          settled_at?: string | null
+          status?: string
+          tool: string
+          user_id: string
+        }
+        Update: {
+          actual_credits?: number
+          amount?: number
+          contract_version?: string
+          created_at?: string
+          evidence?: NonNullable<Json>
+          expires_at?: string
+          id?: string
+          input_version?: string
+          job_id?: string
+          pricing_version?: string
+          project_id?: string
+          provider_started_at?: string | null
+          run_id?: string | null
+          settled_at?: string | null
+          status?: string
+          tool?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assignment_credit_holds_tool_pricing_version_fkey"
+            columns: ["tool", "pricing_version"]
+            isOneToOne: false
+            referencedRelation: "execution_tool_prices"
+            referencedColumns: ["tool", "version"]
+          },
+          {
+            foreignKeyName: "assignment_credit_holds_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -1002,6 +1078,221 @@ export type Database = {
           },
           {
             foreignKeyName: "execution_jobs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      execution_provider_costs: {
+        Row: {
+          created_at: string
+          currency: string | null
+          estimated_cost: number | null
+          evidence: NonNullable<Json>
+          id: string
+          job_id: string
+          model: string
+          pricing_version: string | null
+          provider: string
+          usage: Json | null
+          verification_status: string
+          verified_cost: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          currency?: string | null
+          estimated_cost?: number | null
+          evidence?: NonNullable<Json>
+          id?: string
+          job_id: string
+          model: string
+          pricing_version?: string | null
+          provider: string
+          usage?: Json | null
+          verification_status?: string
+          verified_cost?: number | null
+        }
+        Update: {
+          created_at?: string
+          currency?: string | null
+          estimated_cost?: number | null
+          evidence?: NonNullable<Json>
+          id?: string
+          job_id?: string
+          model?: string
+          pricing_version?: string | null
+          provider?: string
+          usage?: Json | null
+          verification_status?: string
+          verified_cost?: number | null
+        }
+        Relationships: []
+      }
+      execution_spending_limits: {
+        Row: {
+          assignment_credits: number
+          concurrent_assignments: number
+          daily_credits: number
+          frozen: boolean
+          id: string
+          monthly_credits: number
+          revision_credits: number
+          scope: string
+          scope_id: string | null
+          updated_at: string
+          user_id: string
+          workflow_credits: number
+        }
+        ComputedFields: never
+        Insert: {
+          assignment_credits?: number
+          concurrent_assignments?: number
+          daily_credits?: number
+          frozen?: boolean
+          id?: string
+          monthly_credits?: number
+          revision_credits?: number
+          scope: string
+          scope_id?: string | null
+          updated_at?: string
+          user_id: string
+          workflow_credits?: number
+        }
+        Update: {
+          assignment_credits?: number
+          concurrent_assignments?: number
+          daily_credits?: number
+          frozen?: boolean
+          id?: string
+          monthly_credits?: number
+          revision_credits?: number
+          scope?: string
+          scope_id?: string | null
+          updated_at?: string
+          user_id?: string
+          workflow_credits?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_spending_limits_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      execution_tool_prices: {
+        Row: {
+          maximum_attempts: number
+          maximum_credits: number
+          permissions: NonNullable<Json>
+          tool: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          maximum_attempts?: number
+          maximum_credits: number
+          permissions?: NonNullable<Json>
+          tool: string
+          version: string
+        }
+        Update: {
+          maximum_attempts?: number
+          maximum_credits?: number
+          permissions?: NonNullable<Json>
+          tool?: string
+          version?: string
+        }
+        Relationships: []
+      }
+      financial_transactions: {
+        Row: {
+          amount: number
+          created_at: string
+          evidence: NonNullable<Json>
+          explanation: string
+          id: string
+          idempotency_key: string
+          job_id: string | null
+          ledger_id: string | null
+          previous_transaction_id: string | null
+          pricing_version: string | null
+          project_id: string | null
+          reservation_id: string | null
+          run_id: string | null
+          status: string
+          tool: string | null
+          transaction_type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          evidence?: NonNullable<Json>
+          explanation: string
+          id?: string
+          idempotency_key: string
+          job_id?: string | null
+          ledger_id?: string | null
+          previous_transaction_id?: string | null
+          pricing_version?: string | null
+          project_id?: string | null
+          reservation_id?: string | null
+          run_id?: string | null
+          status?: string
+          tool?: string | null
+          transaction_type: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          evidence?: NonNullable<Json>
+          explanation?: string
+          id?: string
+          idempotency_key?: string
+          job_id?: string | null
+          ledger_id?: string | null
+          previous_transaction_id?: string | null
+          pricing_version?: string | null
+          project_id?: string | null
+          reservation_id?: string | null
+          run_id?: string | null
+          status?: string
+          tool?: string | null
+          transaction_type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "financial_transactions_ledger_id_fkey"
+            columns: ["ledger_id"]
+            isOneToOne: false
+            referencedRelation: "credit_ledger"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "financial_transactions_previous_transaction_id_fkey"
+            columns: ["previous_transaction_id"]
+            isOneToOne: false
+            referencedRelation: "financial_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "financial_transactions_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "assignment_credit_holds"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "financial_transactions_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
@@ -3200,6 +3491,24 @@ export type Database = {
         Args: { _invitation_id: string }
         Returns: string
       }
+      administrative_credit_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      assignment_contract_version: {
+        Args: {
+          _job: Omit<
+            Database["public"]["Tables"]["execution_jobs"]["Row"],
+            Database["public"]["Tables"]["execution_jobs"]["ComputedFields"]
+          >
+          _price: Omit<
+            Database["public"]["Tables"]["execution_tool_prices"]["Row"],
+            Database["public"]["Tables"]["execution_tool_prices"]["ComputedFields"]
+          >
+        }
+        Returns: string
+      }
+      assignment_cost_preview: { Args: { _job_id: string }; Returns: Json }
       build_readiness_report: { Args: { _source: Json }; Returns: Json }
       can_view_business: { Args: { _project_id: string }; Returns: boolean }
       check_and_reset_daily_limits: {
@@ -3232,6 +3541,10 @@ export type Database = {
         Args: { _output?: Json; _task_id: string; _user_id: string }
         Returns: Json
       }
+      financial_summary: {
+        Args: { _from?: string; _project_id?: string; _to?: string }
+        Returns: Json
+      }
       get_niche_blueprint_count: {
         Args: { p_niche_id: string }
         Returns: number
@@ -3252,6 +3565,7 @@ export type Database = {
       increment_page_views: { Args: { page_slug: string }; Returns: undefined }
       increment_search_count: { Args: { p_user_id: string }; Returns: Json }
       increment_view_count: { Args: { p_user_id: string }; Returns: Json }
+      owner_reserved_credits: { Args: { _user: string }; Returns: number }
       readiness_source: {
         Args: { _project_id: string; _user_id: string }
         Returns: Json
@@ -3271,6 +3585,10 @@ export type Database = {
           _run_id?: string
         }
         Returns: string
+      }
+      reserve_assignment_credits: {
+        Args: { _input_version: string; _job_id: string; _user: string }
+        Returns: Json
       }
       reserve_task_credits: {
         Args: {
@@ -3300,6 +3618,26 @@ export type Database = {
           _project_id: string
         }
         Returns: string
+      }
+      set_execution_spending_control: {
+        Args: {
+          _confirm?: boolean
+          _freeze: boolean
+          _limits?: Json
+          _scope: string
+          _scope_id: string
+        }
+        Returns: Json
+      }
+      settle_assignment_credits: {
+        Args: {
+          _action: string
+          _actual?: number
+          _evidence?: Json
+          _hold_id: string
+          _user: string
+        }
+        Returns: Json
       }
     }
     Enums: {

@@ -10,8 +10,20 @@ Extend the existing app and Cloud data. Preserve customers, credits, missions, r
 - HQ assignment cards/detail, approval, reject, change request, pause, cancel, refresh, status filters and paginated listing. Atlas links to saved report and assignment controls.
 - Execution is one small PostgreSQL transaction on approval, not asynchronous background processing. All states and result commit together. Browser timers are not used.
 
-## Exact continuation point — finish Phase 2.1, not Phase 2.2
-1. Extend canonical credit reservations with assignment/run attribution, business/daily/monthly ceilings, freeze and reconciliation. Do not flip existing automatic-execution locks. Preserve legacy manual tools and their credits. Concurrent paid reservation/finalization tests are mandatory before availability.
+## Phase 2.1B — highest-priority financial increment (January 2, 2027)
+Implemented and verified: existing ledger remains the only balance; assignment holds and financial transaction history, atomic/idempotent reservation and settlement, zero-default account/business/run limits, owner-confirmed freeze/resume and budget changes, uncertain holds retained for reconciliation, service-only administrative aggregate. The original readiness assignment records zero-cost accounting. Legacy manual reservation shares the same lock and includes assignment holds; original manual finalization/release stay intact. No customer balance was changed.
+
+Credits & Usage is available at /credits and main navigation, with real server aggregates, UTC/date/business filters, legacy charge labels, recent 50 records, outstanding 25 holds, account/business controls, deterministic Atlas financial context and assignment cost previews. Financial history survives business deletion; outstanding paid obligations prevent deletion. Provider costs/revenue/refunds are unavailable, not fabricated.
+
+Verification: 127 tests passed including 26 isolated PostgreSQL accounting tests, 3 deployed permission tests and 2 deterministic summary tests. Two actual concurrent connections requesting 80 each from 100 permit one hold and leave 20 available. Synthetic 20 hold / 15 charge / 5 release ends at 85, no repeat charge. All local fixtures removed. Real preview desktop/mobile financial reads, filters, confirmation cancellation and HQ/Atlas links checked with no provider calls or financial writes.
+
+Partial / locked: full material-approval versioning for future priced tools, provider boundary/metering, cumulative revision-cycle attribution, run-limit UI, complete paginated history, evidence-based reconciliation/refunds, administrative UI and real second-user/agent-token financial acceptance. Synthetic contracts exist only in the isolated test database; production prices contain only the free readiness tool. Existing job and planning-run guards continue to reject paid execution.
+
+## Exact continuation point — finish Phase 2.1B before any Phase 2.1C
+0. Close the remaining financial acceptance gaps above; use isolated fixtures and actual material proposal contracts. Do not enable providers, paid autonomy, billing or external financial writes. Do not automatically start Phase 2.1C.
+
+## Remaining Phase 2.1 work (not started this increment)
+1. Finish full paid-tool material approval and trusted evidence verification. Assignment accounting and concurrency safeguards now exist, but paid customer tools remain unavailable and provider metering/resolution unimplemented.
 2. Implement an event-woken durable queue only with supported infrastructure. Current database has no pg_cron/pgmq/pg_net extensions; no scheduler was enabled. Introduce atomic claims, leases, heartbeat, dependencies, bounded concurrency, retry limits and safe cancellation. Keep unsupported tools locked. No permanent polling queue.
 3. Generalize Approval Center with immutable material proposals (inputs, costs, permissions and destinations), and central emergency freeze. Approval must not bypass locks.
 4. Extend Production Board, full history navigation, business emergency pause and role registry with least-privilege tool contracts. Avoid representing inactive roles as autonomous agents.

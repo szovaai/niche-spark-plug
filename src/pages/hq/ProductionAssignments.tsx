@@ -83,10 +83,12 @@ export function ProductionAssignments({ projectId, projectName }: { projectId: s
     return result.data as { status: string; reason?: string };
   }, onSuccess: (result) => {
     qc.invalidateQueries({ queryKey: key });
+    qc.invalidateQueries({ queryKey: ["financial-summary"] });
     if (result.reason) toast.info(result.reason);
     else if (result.status === "completed") toast.success("Readiness report verified and saved.");
   }, onError: () => { qc.invalidateQueries({ queryKey: key }); toast.error("That action could not be saved. Reload the assignment and try again."); },
   });
+  const costPreview = useQuery({ queryKey: ["assignment-cost", user?.id, selected, detail.data?.updated_at], enabled: !!detail.data, queryFn: async () => { const r = await supabase.rpc("assignment_cost_preview", { _job_id: selected! }); if (r.error) throw r.error; return r.data as { maximum: number; available: number; remaining: number; execution: string }; } });
   const job = detail.data;
   const report = job?.output_json as unknown as Report | null;
   const terminal = job && ["completed", "cancelled"].includes(job.status);
@@ -127,13 +129,15 @@ export function ProductionAssignments({ projectId, projectName }: { projectId: s
         <div className="rounded-lg bg-muted/40 p-3 text-sm space-y-1">
           <p>Expected: saved readiness report, missing information and next steps.</p>
           <p>Estimated / reserved / used: {job.estimated_credits} / {job.reserved_credits} / {job.actual_credits} credits.</p>
+          {costPreview.data && <><p>Maximum authorized: {costPreview.data.maximum} credits · Available account balance: {costPreview.data.available} · Expected remaining: {costPreview.data.remaining}.</p><p>Execution: {costPreview.data.execution}. Automatic spending limit: 0 credits; paid execution locked.</p></>}
+          {costPreview.isError && <p>Cost preview unavailable. Reload before approving.</p>}
           <p>Provider cost: no AI provider is called. Required permission: business owner. External consequences: none.</p>
           <p>Sources: the selected business and its latest saved blueprint. No dependent assignments.</p>
         </div>
         {job.error_info && <p className="text-sm text-destructive">{String((job.error_info as { reason?: string }).reason ?? "This assignment needs attention.")}</p>}
         {!terminal && <div className="flex flex-wrap gap-2">
           {job.status === "awaiting_approval" && <>
-            <Button className="min-h-11" disabled={decide.isPending} onClick={() => decide.mutate("approve")}>Approve and run · 0 credits</Button>
+            <Button className="min-h-11" disabled={decide.isPending || !costPreview.data} onClick={() => decide.mutate("approve")}>Approve and run · 0 credits</Button>
             <Button className="min-h-11" variant="outline" disabled={decide.isPending} onClick={() => decide.mutate("reject")}>Reject assignment</Button>
             <Button className="min-h-11" variant="outline" disabled={decide.isPending} onClick={() => decide.mutate("request_changes")}>Request changes</Button>
           </>}

@@ -25,6 +25,7 @@ import PlaybookPage from "./pages/playbooks/PlaybookPage";
 import OnboardingChat from "./pages/nova/OnboardingChat";
 import NovaDashboard from "./pages/nova/NovaDashboard";
 import BusinessHQ from "./pages/hq/BusinessHQ";
+import CreditsUsage from "./pages/hq/CreditsUsage";
 import ProjectWorkspace from "./pages/nova/ProjectWorkspace";
 import MissionsHub from "./pages/nova/MissionsHub";
 import MissionWorkspace from "./pages/nova/MissionWorkspace";
@@ -141,6 +142,7 @@ const App = () => (
             <Route path="/onboarding" element={<OnboardingChat />} />
             <Route path="/dashboard" element={<NovaDashboard />} />
             <Route path="/hq" element={<BusinessHQ />} />
+            <Route path="/credits" element={<CreditsUsage />} />
             <Route path="/discover-intel" element={<OpportunityIntelligence />} />
             <Route path="/studio" element={<ProductStudio />} />
             <Route path="/profit-studio" element={<FunnelProfitStudio />} />

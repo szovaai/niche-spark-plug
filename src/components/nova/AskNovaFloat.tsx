@@ -9,6 +9,8 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { useFinancialSummary } from "@/hooks/useFinancialSummary";
+import { atlasFinancialSummary } from "@/lib/financial";
 
 export function AskNovaFloat({ embedded = false, projectId: selectedProject, projectName }: { embedded?: boolean; projectId?: string | null; projectName?: string }) {
   const { user, session } = useAuth();
@@ -16,6 +18,7 @@ export function AskNovaFloat({ embedded = false, projectId: selectedProject, pro
   const location = useLocation();
   const routeProject = location.pathname.match(/^\/project\/([^/]+)/)?.[1];
   const projectId = selectedProject !== undefined ? selectedProject : routeProject ?? active.data?.id ?? null;
+  const finances = useFinancialSummary(projectId);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<string>();
   const [voiceOut, setVoiceOut] = useState(!embedded);
@@ -221,6 +224,7 @@ export function AskNovaFloat({ embedded = false, projectId: selectedProject, pro
             </div>
           </div>
 
+          {embedded && <div className="border-b border-border/30 px-4 py-2 text-xs"><p>{finances.data ? atlasFinancialSummary(finances.data) : finances.isError ? "Financial summary unavailable. No balance estimated." : "Checking credit records…"}</p><Link className="inline-flex min-h-8 items-center text-primary underline" to={`/credits${projectId ? `?business=${projectId}` : ""}`}>Review credits and spending</Link></div>}
           {projectId && <div className="border-b border-border/30 px-4 py-2 text-xs space-y-1">
             {readiness.data && <p className="text-primary">Saved readiness report · {((readiness.data.output_json as { missing_information?: string[] })?.missing_information ?? []).length} missing decisions · 0 credits</p>}
             <Link className="inline-flex min-h-8 items-center text-primary underline" to={`/hq?business=${projectId}${readiness.data ? `&assignment=${readiness.data.id}` : ""}#production`}>
